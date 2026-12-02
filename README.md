@@ -57,9 +57,9 @@
 <summary><strong>⚖️ Fontaine Classified</strong></summary>
 
 <!-- FONTAINE_VERDICT_START -->
-<p><strong>⚖️ Case #418: Borrow Checker Dispute</strong></p>
-<p>You attempted to borrow confidence without permission.</p>
-<p><strong>Sentence:</strong> <code>Consult the compiler.</code></p>
+<p><strong>⚖️ Case #301: Unstaged Evidence</strong></p>
+<p>Your changes were never added to the record.</p>
+<p><strong>Sentence:</strong> <code>git add README.md</code></p>
 <!-- FONTAINE_VERDICT_END -->
 
 </details>
