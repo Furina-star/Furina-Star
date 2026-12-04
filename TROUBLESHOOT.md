@@ -1,15 +1,27 @@
 # Troubleshooting & Operations (`Furina-Star`)
 
-Profile README repository for `Furina-star`, pairing a self-hosted dynamic stats card with the daily Fontaine verdict block.
+Profile README repository for `Furina-star`, pairing a self-hosted 5-Act all-time stats card with the daily Fontaine verdict block.
 
 ## Structure
 
 - [README.md](./README.md) — Profile overview, featured projects, Opera Epiclese stats image, and Fontaine verdict block
-- [scripts/generate_stats.py](./scripts/generate_stats.py) — Stdlib-only Python generator that queries GitHub GraphQL and renders the SVG
-- [tests/test_generate_stats.py](./tests/test_generate_stats.py) — Unit tests for metric parsing, language grouping, streaks, and dynamic SVG scaling
+- [scripts/generate_stats.py](./scripts/generate_stats.py) — Stdlib-only Python generator querying all active `contributionYears` via GitHub GraphQL and rendering the 5-Act SVG
+- [tests/test_generate_stats.py](./tests/test_generate_stats.py) — Unit tests for multi-year summation, Act thresholds, language grouping, streaks, and progressive SVG scaling
 - [assets/opera-stats.svg](./assets/opera-stats.svg) — Rendered Opera Epiclese stats card embedded in `README.md`
 - [.github/workflows/update-stats.yml](./.github/workflows/update-stats.yml) — Daily job regenerating `assets/opera-stats.svg`
 - [.github/workflows/fontaine-verdict.yml](./.github/workflows/fontaine-verdict.yml) — Daily job rotating the verdict inside `README.md`
+
+## 5-Act All-Time Progression
+
+`scripts/generate_stats.py` sums `contributionCalendar.totalContributions` and `totalCommitContributions` across every year in `contributionsCollection.contributionYears` so totals persist across calendar years. The courtyard widens (`660px` span) and unlocks new landmarks as all-time contributions grow:
+
+- **Act I — Prologue** (`< 250`): Flat isometric stone slab, 1-tier fountain basin, short marble pillars, sparse stemmed bluebells
+- **Act II — Overture** (`250–999`): Curved stone promenade, stepped inner fountain terrace, 2-tier fountain
+- **Act III — Interlude** (`1,000–2,499`): Back stone balustrade, flanking corner obelisks, Opera dome skyline silhouette
+- **Act IV — Crescendo** (`2,500–5,999`): Grand Opera Proscenium Arch, inlaid left/right reflecting wing pools, score lecterns, 3-tier fountain
+- **Act V — Grand Finale** (`6,000+`): Grand Opera Epiclese dome & twin spires, golden Hydro crest, gilded pillar finials, cascade ripples, golden-tipped accent blooms
+
+Continuous scaling caps at `16` language-tinted pillars (`public_repos`), `160` stemmed bluebells (`all_time_contributions`), `10` musical notes (`pull_requests`), and `15` golden starlight crests (`stars`).
 
 ## Local Regeneration & Tests
 
