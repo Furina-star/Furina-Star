@@ -1,21 +1,21 @@
-
 <div align="center">
 
 <img src="./assets/Furina-book-emoji.webp" width="100" alt="Furina" />
 
 # Hi, I'm Michael Bello also known as Furina-Star!
 
-**Computer Science Student**
+**Computer Science Student · Systems, WebAssembly & Applied AI**
 
 *🫧 Learning by building, one project at a time probably.*
 
 <br>
 
 <img src="https://img.shields.io/badge/✦_FURINA-367FA4?style=flat-square" alt="Furina" />
+<img src="https://img.shields.io/badge/Rust-C4855C?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/Learning_Rust-475569?style=flat-square&logo=rust&logoColor=white" alt="Learning Rust" />
-<img src="https://img.shields.io/badge/Data_Science-147D92?style=flat-square" alt="Data Science" />
-<img src="https://img.shields.io/badge/Programming_Languages-4169A1?style=flat-square" alt="Programming Languages" />
+<img src="https://img.shields.io/badge/TypeScript_%26_WASM-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript and WebAssembly" />
+<img src="https://img.shields.io/badge/Systems_%26_AI-147D92?style=flat-square" alt="Systems and AI" />
+<a href="https://furina-star.github.io/"><img src="https://img.shields.io/badge/Portfolio-181D27?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
 
 </div>
 
@@ -23,20 +23,22 @@
 
 ### ⚜️ About Me
 
-- Building projects with **Python** and **Rust**
-- Exploring **Data Science & Machine Learning**
-- Interested in **Compilers, Interpreters & Runtimes**
-- Practicing **Data Structures & Algorithms**
+- Third-year Computer Science student (BSCS '27) building fast, verifiable systems in **Rust**
+- Crafting interactive tools with **WebAssembly & TypeScript**
+- Building native **Linux** desktop software and practical **Python AI** workflows
+- Interested in **Compilers, Interpreters, Runtimes & Operating Systems**
 
 ### 🛠️ Languages & Tools
 
-`Python` · `Rust` · `JavaScript` · `NumPy` · `pandas` · `Git`
+`Rust` · `Python` · `TypeScript` · `WebAssembly` · `FastAPI` · `GTK4` · `NumPy` · `pandas` · `PostgreSQL` · `Linux` · `Git`
 
 ### 🎭 Featured Projects
 
-- [**Python-to-Rust Transpiler**](https://github.com/Furina-star/python-rust-transpiler) — A compiler project for a small Python-like language
-- [**Doodle Recognizer**](https://github.com/Furina-star/doodle-recognizer) — Neural network built from scratch with NumPy
-- [**LeetCode Solutions**](https://github.com/Furina-star/leetcode-solutions) — Algorithms and pandas practice
+- [**fast-rs**](https://github.com/Furina-star/fast-rs) — Compile-time, FastAPI-inspired async web micro-framework in Rust with proc macros and OpenAPI `/docs` (~59k req/s)
+- [**hyprpage**](https://github.com/Furina-star/hyprpage) ([Live Demo](https://furina-star.github.io/hyprpage/)) — Rust + WASM + TypeScript OS page-replacement simulator (FIFO, LRU, LFU, MFU, Clock, OPT)
+- [**mc-seed-finder**](https://github.com/Furina-star/mc-seed-finder) — Parallel Minecraft seed searcher in Rust using Rayon (~23M seeds/sec)
+- [**docbrief**](https://github.com/Furina-star/docbrief) — Fast Python web app streaming TL;DR summaries, key terms, and citations from PDFs, DOCX, and URLs
+- [**python-rust-transpiler**](https://github.com/Furina-star/python-rust-transpiler) — Compile-time Python-like syntax to Rust proc-macro compiler
 
 ---
 
@@ -44,12 +46,7 @@
 
 <div align="center">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Furina-star&theme=tokyonight" height="165" alt="Top Languages by Repo" />
-<img src="https://streak-stats.demolab.com/?user=Furina-star&theme=tokyonight&hide_border=true" height="165" alt="GitHub Streak" />
-
-<br>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Furina-star&theme=tokyonight" width="700" alt="GitHub Contribution Activity" />
+<img src="./assets/opera-stats.svg" width="820" alt="Opera Epiclese GitHub Statistics" />
 
 </div>
 
@@ -63,8 +60,6 @@
 <!-- FONTAINE_VERDICT_END -->
 
 </details>
-
-</div>
 
 ---
 
