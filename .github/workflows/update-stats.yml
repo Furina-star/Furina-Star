@@ -1,0 +1,35 @@
+name: Update Opera Epiclese Stats
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Opera Epiclese stats SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+        run: python3 scripts/generate_stats.py --username Furina-star --output assets/opera-stats.svg
+
+      - name: Commit updated SVG
+        run: |
+          if git diff --quiet -- assets/opera-stats.svg; then
+            echo "Already up to date"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/opera-stats.svg
+          git commit -m "chore: Update Opera Epiclese GitHub stats"
+          git push
