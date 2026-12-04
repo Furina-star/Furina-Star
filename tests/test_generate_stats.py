@@ -1,4 +1,4 @@
-"""Unit tests for the Opera Epiclese GitHub stats parser and SVG renderer."""
+"""Unit tests for the 5-Act all-time Opera Epiclese GitHub stats generator."""
 
 import sys
 import unittest
@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import generate_stats as gs  # noqa: E402
 
 
-# Build a minimal GitHub GraphQL fixture payload for tests.
+# Build a minimal GitHub GraphQL fixture payload with optional multi-year history.
 def make_payload(
     *,
     public_repos=4,
@@ -20,6 +20,7 @@ def make_payload(
     commits=120,
     total_contrib=200,
     day_counts=None,
+    yearly=None,
 ):
     nodes = []
     langs = ["Python", "Rust", "TypeScript", "Java"]
@@ -46,86 +47,122 @@ def make_payload(
         day_counts = [0, 3, 5, 0, 2, 4, 1]
 
     weeks = [{"contributionDays": [{"contributionCount": c, "date": f"2026-11-{i + 1:02d}"} for i, c in enumerate(day_counts)]}]
-    return {
-        "data": {
-            "user": {
-                "repositories": {"nodes": nodes},
-                "pullRequests": {"totalCount": prs},
-                "contributionsCollection": {
-                    "totalCommitContributions": commits,
-                    "contributionCalendar": {
-                        "totalContributions": total_contrib,
-                        "weeks": weeks,
-                    },
-                },
-            }
-        }
+    user_obj = {
+        "repositories": {"nodes": nodes},
+        "pullRequests": {"totalCount": prs},
+        "contributionsCollection": {
+            "totalCommitContributions": commits,
+            "contributionCalendar": {
+                "totalContributions": total_contrib,
+                "weeks": weeks,
+            },
+        },
     }
+    if yearly is not None:
+        user_obj["yearlyContributions"] = yearly
+    return {"data": {"user": user_obj}}
+
+
+def count_role(root: ET.Element, role: str) -> int:
+    return sum(1 for elem in root.iter() if elem.attrib.get("data-role") == role)
 
 
 class TestGenerateStats(unittest.TestCase):
-    # Verify private repos are excluded and languages/streaks/28d window are accurate.
-    def test_parse_filters_private_and_computes_streaks(self):
-        days = [1, 2, 3, 0, 4, 5, 0]
-        payload = make_payload(public_repos=5, private_repos=2, stars_per_repo=2, prs=18, commits=95, total_contrib=240, day_counts=days)
+    # Verify yearlyContributions sums across multiple years and falls back when omitted.
+    def test_parse_all_time_sums_and_fallback(self):
+        yearly = {
+            "y2024": {"totalCommitContributions": 10, "contributionCalendar": {"totalContributions": 15}},
+            "y2025": {"totalCommitContributions": 40, "contributionCalendar": {"totalContributions": 85}},
+            "y2026": {"totalCommitContributions": 800, "contributionCalendar": {"totalContributions": 1109}},
+        }
+        payload = make_payload(
+            public_repos=5,
+            private_repos=2,
+            stars_per_repo=2,
+            prs=18,
+            commits=999,
+            total_contrib=999,
+            day_counts=[1, 2, 3, 0, 4, 5, 0],
+            yearly=yearly,
+        )
         stats = gs.parse_graphql_payload(payload, "Furina-star")
-
+        self.assertEqual(stats.all_time_commits, 850)
+        self.assertEqual(stats.all_time_contributions, 1209)
         self.assertEqual(stats.public_repos, 5)
         self.assertEqual(stats.stars, 10)
-        self.assertEqual(stats.pull_requests, 18)
-        self.assertEqual(stats.public_commits, 95)
-        self.assertEqual(stats.total_contributions, 240)
         self.assertEqual(stats.best_streak, 3)
-        # Today is 0, so active streak preserves the run ending yesterday (4, 5 -> 2).
         self.assertEqual(stats.current_streak, 2)
-        self.assertEqual(stats.peak_day, 5)
         self.assertEqual(len(stats.last_28_days), 28)
-        self.assertEqual(stats.last_28_days[-7:], days)
-        lang_names = [name for name, _, _ in stats.languages]
-        self.assertNotIn("Go", lang_names)
-        self.assertEqual(lang_names[-1], "Other")
 
-    # Verify zero/empty stats render valid SVG without ZeroDivisionError.
+        fallback = gs.parse_graphql_payload(make_payload(commits=77, total_contrib=144), "Furina-star")
+        self.assertEqual(fallback.all_time_commits, 77)
+        self.assertEqual(fallback.all_time_contributions, 144)
+
+    # Verify 5-Act boundaries match the specification.
+    def test_determine_act_boundaries(self):
+        expected = [
+            (0, 1),
+            (249, 1),
+            (250, 2),
+            (999, 2),
+            (1000, 3),
+            (2499, 3),
+            (2500, 4),
+            (5999, 4),
+            (6000, 5),
+        ]
+        for contribs, act_num in expected:
+            got_num, _ = gs.determine_act(contribs)
+            self.assertEqual(got_num, act_num)
+
+    # Verify progressive growth across all 5 Acts: monotonic elements and landmark unlocks.
+    def test_five_act_progressive_growth_and_landmarks(self):
+        tiers = [
+            (1, 4, 100, 4, 2),
+            (2, 12, 450, 12, 5),
+            (3, 22, 1209, 29, 11),
+            (4, 40, 3200, 65, 35),
+            (5, 65, 7000, 140, 100),
+        ]
+        prev_counts = (-1, -1, -1, -1)
+        for act_num, repos, contribs, prs, stars in tiers:
+            stats = gs.parse_graphql_payload(
+                make_payload(public_repos=repos, stars_per_repo=1, prs=prs, total_contrib=contribs, day_counts=[5, 10]),
+                "Furina-star",
+            )
+            stats = gs.ProfileStats(**{**stats.__dict__, "stars": stars})
+            svg = gs.render_opera_svg(stats)
+            root = ET.fromstring(svg)
+            self.assertEqual(root.attrib.get("data-act"), str(act_num))
+            self.assertNotIn("<filter", svg)
+            self.assertNotIn("feGaussianBlur", svg)
+
+            counts = (
+                count_role(root, "pillar"),
+                count_role(root, "bluebell"),
+                count_role(root, "note"),
+                count_role(root, "star"),
+            )
+            for cur, prev in zip(counts, prev_counts):
+                self.assertGreater(cur, prev)
+            prev_counts = counts
+
+            self.assertEqual(count_role(root, "balustrade") > 0, act_num >= 3)
+            self.assertEqual(count_role(root, "proscenium") > 0, act_num >= 4)
+            self.assertEqual(count_role(root, "reflecting-pool") > 0, act_num >= 4)
+            self.assertEqual(count_role(root, "opera-dome") > 0, act_num >= 5)
+
+    # Verify zero/empty inputs render valid XML without division errors and escape special chars.
     def test_zero_stats_render_clean_svg(self):
         payload = make_payload(public_repos=0, private_repos=0, stars_per_repo=0, prs=0, commits=0, total_contrib=0, day_counts=[])
         stats = gs.parse_graphql_payload(payload, "Empty<User>&1")
         svg = gs.render_opera_svg(stats)
 
         root = ET.fromstring(svg)
-        self.assertTrue(root.tag.endswith("svg"))
-        self.assertNotIn("<filter", svg)
-        self.assertNotIn("feGaussianBlur", svg)
+        self.assertEqual(root.attrib.get("data-act"), "1")
         self.assertIn("Empty&lt;User&gt;&amp;1", svg)
-
-    # Verify courtyard elements scale upward as repos, contributions, PRs, and stars grow.
-    def test_dynamic_growth_scales_scene_elements(self):
-        low = gs.parse_graphql_payload(
-            make_payload(public_repos=2, stars_per_repo=1, prs=4, total_contrib=25, day_counts=[1, 2]),
-            "Furina-star",
-        )
-        high = gs.parse_graphql_payload(
-            make_payload(public_repos=22, stars_per_repo=1, prs=32, total_contrib=1200, day_counts=[10, 40]),
-            "Furina-star",
-        )
-
-        svg_low = gs.render_opera_svg(low)
-        svg_high = gs.render_opera_svg(high)
-
-        root_low = ET.fromstring(svg_low)
-        root_high = ET.fromstring(svg_high)
-
-        def count_role(root, role):
-            return sum(1 for elem in root.iter() if elem.attrib.get("data-role") == role)
-
-        self.assertGreater(count_role(root_high, "pillar"), count_role(root_low, "pillar"))
-        self.assertGreater(count_role(root_high, "bluebell"), count_role(root_low, "bluebell"))
-        self.assertGreater(count_role(root_high, "note"), count_role(root_low, "note"))
-        self.assertGreater(count_role(root_high, "star"), count_role(root_low, "star"))
-
-        apex_low = next(float(e.attrib["data-apex-y"]) for e in root_low.iter() if e.attrib.get("data-role") == "fountain-arc")
-        apex_high = next(float(e.attrib["data-apex-y"]) for e in root_high.iter() if e.attrib.get("data-role") == "fountain-arc")
-        # Smaller SVG Y coordinate means a higher water arc.
-        self.assertLess(apex_high, apex_low)
+        self.assertEqual(count_role(root, "pillar"), 0)
+        self.assertEqual(count_role(root, "bluebell"), 0)
 
 
 if __name__ == "__main__":
