@@ -3,7 +3,7 @@
 
   <text x="28" y="38" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">GitHub stats</text>
   <text x="28" y="56" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">Opera Epiclese · Furina-star · Act III — Interlude</text>
-  <text x="792" y="38" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">870 all-time commits · 26d best streak</text>
+  <text x="792" y="38" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">889 all-time commits · 26d best streak</text>
 
   <path d="M 90 156 Q 190 88 290 124" fill="none" stroke="#283042" stroke-width="1"/>
   <path d="M 530 124 Q 630 88 730 156" fill="none" stroke="#283042" stroke-width="1"/>
@@ -19,7 +19,7 @@
   <g data-role="pillar"><polygon points="340.0,134.1 348.0,131.1 356.0,134.1 348.0,137.1" fill="#3d4a61"/><polygon points="342.5,101.6 348.0,103.8 348.0,135.1 342.5,132.9" fill="#3b475e"/><polygon points="348.0,103.8 353.5,101.6 353.5,132.9 348.0,135.1" fill="#293244"/><polygon points="341.5,98.6 348.0,95.6 354.5,98.6 348.0,101.6" fill="#4f7da8"/></g>
   <g data-role="pillar"><polygon points="464.0,134.1 472.0,131.1 480.0,134.1 472.0,137.1" fill="#3d4a61"/><polygon points="466.5,99.6 472.0,101.8 472.0,135.1 466.5,132.9" fill="#3b475e"/><polygon points="472.0,101.8 477.5,99.6 477.5,132.9 472.0,135.1" fill="#293244"/><polygon points="465.5,96.6 472.0,93.6 478.5,96.6 472.0,99.6" fill="#4f7da8"/></g>
   <g data-role="pillar"><polygon points="297.7,146.6 305.7,143.6 313.7,146.6 305.7,149.6" fill="#3d4a61"/><polygon points="300.2,114.1 305.7,116.3 305.7,147.6 300.2,145.4" fill="#3b475e"/><polygon points="305.7,116.3 311.2,114.1 311.2,145.4 305.7,147.6" fill="#293244"/><polygon points="299.2,111.1 305.7,108.1 312.2,111.1 305.7,114.1" fill="#4f7da8"/></g>
-  <g data-role="pillar"><polygon points="506.3,146.6 514.3,143.6 522.3,146.6 514.3,149.6" fill="#3d4a61"/><polygon points="508.8,112.1 514.3,114.3 514.3,147.6 508.8,145.4" fill="#3b475e"/><polygon points="514.3,114.3 519.8,112.1 519.8,145.4 514.3,147.6" fill="#293244"/><polygon points="507.8,109.1 514.3,106.1 520.8,109.1 514.3,112.1" fill="#4f7da8"/></g>
+  <g data-role="pillar"><polygon points="506.3,146.6 514.3,143.6 522.3,146.6 514.3,149.6" fill="#3d4a61"/><polygon points="508.8,112.1 514.3,114.3 514.3,147.6 508.8,145.4" fill="#3b475e"/><polygon points="514.3,114.3 519.8,112.1 519.8,145.4 514.3,147.6" fill="#293244"/><polygon points="507.8,109.1 514.3,106.1 520.8,109.1 514.3,112.1" fill="#c4855c"/></g>
   <g data-role="pillar"><polygon points="255.5,159.2 263.5,156.2 271.5,159.2 263.5,162.2" fill="#3d4a61"/><polygon points="258.0,126.7 263.5,128.9 263.5,160.2 258.0,158.0" fill="#3b475e"/><polygon points="263.5,128.9 269.0,126.7 269.0,158.0 263.5,160.2" fill="#293244"/><polygon points="257.0,123.7 263.5,120.7 270.0,123.7 263.5,126.7" fill="#c4855c"/></g>
   <g data-role="pillar"><polygon points="548.5,159.2 556.5,156.2 564.5,159.2 556.5,162.2" fill="#3d4a61"/><polygon points="551.0,124.7 556.5,126.9 556.5,160.2 551.0,158.0" fill="#3b475e"/><polygon points="556.5,126.9 562.0,124.7 562.0,158.0 556.5,160.2" fill="#293244"/><polygon points="550.0,121.7 556.5,118.7 563.0,121.7 556.5,124.7" fill="#c4855c"/></g>
   <g data-role="pillar"><polygon points="213.2,171.7 221.2,168.7 229.2,171.7 221.2,174.7" fill="#3d4a61"/><polygon points="215.7,139.2 221.2,141.4 221.2,172.7 215.7,170.5" fill="#3b475e"/><polygon points="221.2,141.4 226.7,139.2 226.7,170.5 221.2,172.7" fill="#293244"/><polygon points="214.7,136.2 221.2,133.2 227.7,136.2 221.2,139.2" fill="#5da3b8"/></g>
@@ -33,7 +33,7 @@
   <ellipse cx="410" cy="166" rx="22" ry="8.5" fill="#2a3548" stroke="#4f5f7a" stroke-width="1"/>
   <ellipse cx="410" cy="165" rx="16" ry="6" fill="#5b8fb9"/>
   <polygon points="407,164 413,164 411,144 409,144" fill="#4f5f7a"/>
-  <g data-role="fountain-arc" data-apex-y="111.8" fill="none" stroke="#7db0d8" stroke-width="1.3" stroke-linecap="round"><path d="M 410 144 Q 392 111.8 374 192"/><path d="M 410 144 Q 428 111.8 446 192"/><path d="M 410 144 Q 400 125.8 394 164" stroke="#a9cceb"/><path d="M 410 144 Q 420 125.8 426 164" stroke="#a9cceb"/><line x1="410" y1="144" x2="410" y2="119.8" stroke="#a9cceb"/></g>
+  <g data-role="fountain-arc" data-apex-y="111.7" fill="none" stroke="#7db0d8" stroke-width="1.3" stroke-linecap="round"><path d="M 410 144 Q 392 111.7 374 192"/><path d="M 410 144 Q 428 111.7 446 192"/><path d="M 410 144 Q 400 125.7 394 164" stroke="#a9cceb"/><path d="M 410 144 Q 420 125.7 426 164" stroke="#a9cceb"/><line x1="410" y1="144" x2="410" y2="119.7" stroke="#a9cceb"/></g>
   <g data-role="bluebell"><line x1="436.5" y1="137.5" x2="436.5" y2="127.5" stroke="#4c6b82" stroke-width="1.25"/><circle cx="434.7" cy="126.9" r="1.9" fill="#a9cceb"/><circle cx="438.3" cy="126.9" r="1.9" fill="#7db0d8"/><circle cx="436.5" cy="124.9" r="1.5" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="396.5" y1="139.5" x2="396.5" y2="129.5" stroke="#4c6b82" stroke-width="1.25"/><circle cx="394.7" cy="128.9" r="1.9" fill="#a9cceb"/><circle cx="398.3" cy="128.9" r="1.9" fill="#7db0d8"/><circle cx="396.5" cy="126.9" r="1.5" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="367.9" y1="142.1" x2="367.9" y2="132.1" stroke="#4c6b82" stroke-width="1.25"/><circle cx="366.1" cy="131.5" r="1.9" fill="#a9cceb"/><circle cx="369.7" cy="131.5" r="1.9" fill="#7db0d8"/><circle cx="367.9" cy="129.5" r="1.5" fill="#5b8fb9"/></g>
@@ -69,6 +69,7 @@
   <g data-role="bluebell"><line x1="525.1" y1="178.3" x2="525.1" y2="168.3" stroke="#4c6b82" stroke-width="1.25"/><circle cx="523.1" cy="167.5" r="2.1" fill="#7db0d8"/><circle cx="527.1" cy="167.5" r="2.1" fill="#a9cceb"/><circle cx="525.1" cy="165.3" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="544.4" y1="178.5" x2="544.4" y2="168.5" stroke="#4c6b82" stroke-width="1.25"/><circle cx="542.4" cy="167.7" r="2.1" fill="#7db0d8"/><circle cx="546.4" cy="167.7" r="2.1" fill="#a9cceb"/><circle cx="544.4" cy="165.5" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="489.8" y1="178.9" x2="489.8" y2="168.9" stroke="#4c6b82" stroke-width="1.25"/><circle cx="487.8" cy="168.1" r="2.1" fill="#7db0d8"/><circle cx="491.8" cy="168.1" r="2.1" fill="#a9cceb"/><circle cx="489.8" cy="165.9" r="1.9" fill="#5b8fb9"/></g>
+  <g data-role="bluebell"><line x1="287.4" y1="180.1" x2="287.4" y2="170.1" stroke="#4c6b82" stroke-width="1.25"/><circle cx="285.6" cy="169.5" r="1.9" fill="#a9cceb"/><circle cx="289.2" cy="169.5" r="1.9" fill="#7db0d8"/><circle cx="287.4" cy="167.5" r="1.5" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="585.0" y1="182.3" x2="585.0" y2="172.3" stroke="#4c6b82" stroke-width="1.25"/><circle cx="583.0" cy="171.5" r="2.1" fill="#7db0d8"/><circle cx="587.0" cy="171.5" r="2.1" fill="#a9cceb"/><circle cx="585.0" cy="169.3" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="324.2" y1="186.0" x2="324.2" y2="176.0" stroke="#4c6b82" stroke-width="1.25"/><circle cx="322.4" cy="175.4" r="1.9" fill="#a9cceb"/><circle cx="326.0" cy="175.4" r="1.9" fill="#7db0d8"/><circle cx="324.2" cy="173.4" r="1.5" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="305.9" y1="187.5" x2="305.9" y2="177.5" stroke="#4c6b82" stroke-width="1.25"/><circle cx="304.1" cy="176.9" r="1.9" fill="#a9cceb"/><circle cx="307.7" cy="176.9" r="1.9" fill="#7db0d8"/><circle cx="305.9" cy="174.9" r="1.5" fill="#5b8fb9"/></g>
@@ -116,6 +117,7 @@
   <g data-role="bluebell"><line x1="492.6" y1="250.5" x2="492.6" y2="240.5" stroke="#4c6b82" stroke-width="1.25"/><circle cx="490.6" cy="239.7" r="2.1" fill="#7db0d8"/><circle cx="494.6" cy="239.7" r="2.1" fill="#a9cceb"/><circle cx="492.6" cy="237.5" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="432.2" y1="252.0" x2="432.2" y2="242.0" stroke="#4c6b82" stroke-width="1.25"/><circle cx="430.2" cy="241.2" r="2.1" fill="#7db0d8"/><circle cx="434.2" cy="241.2" r="2.1" fill="#a9cceb"/><circle cx="432.2" cy="239.0" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="448.3" y1="252.2" x2="448.3" y2="242.2" stroke="#4c6b82" stroke-width="1.25"/><circle cx="446.3" cy="241.4" r="2.1" fill="#7db0d8"/><circle cx="450.3" cy="241.4" r="2.1" fill="#a9cceb"/><circle cx="448.3" cy="239.2" r="1.9" fill="#5b8fb9"/></g>
+  <g data-role="bluebell"><line x1="477.6" y1="255.3" x2="477.6" y2="245.3" stroke="#4c6b82" stroke-width="1.25"/><circle cx="475.6" cy="244.5" r="2.1" fill="#7db0d8"/><circle cx="479.6" cy="244.5" r="2.1" fill="#a9cceb"/><circle cx="477.6" cy="242.3" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="406.8" y1="255.6" x2="406.8" y2="245.6" stroke="#4c6b82" stroke-width="1.25"/><circle cx="404.8" cy="244.8" r="2.1" fill="#7db0d8"/><circle cx="408.8" cy="244.8" r="2.1" fill="#a9cceb"/><circle cx="406.8" cy="242.6" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="371.5" y1="256.2" x2="371.5" y2="246.2" stroke="#4c6b82" stroke-width="1.25"/><circle cx="369.5" cy="245.4" r="2.1" fill="#7db0d8"/><circle cx="373.5" cy="245.4" r="2.1" fill="#a9cceb"/><circle cx="371.5" cy="243.2" r="1.9" fill="#5b8fb9"/></g>
   <g data-role="bluebell"><line x1="440.8" y1="257.4" x2="440.8" y2="247.4" stroke="#4c6b82" stroke-width="1.25"/><circle cx="438.8" cy="246.6" r="2.1" fill="#7db0d8"/><circle cx="442.8" cy="246.6" r="2.1" fill="#a9cceb"/><circle cx="440.8" cy="244.4" r="1.9" fill="#5b8fb9"/></g>
@@ -138,11 +140,11 @@
   <line x1="28" y1="312" x2="792" y2="312" stroke="#2a3242" stroke-width="1"/>
 
   <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
-    <text x="32" y="344" fill="#e5c886" font-size="22" font-weight="600">22</text>
+    <text x="32" y="344" fill="#e5c886" font-size="22" font-weight="600">23</text>
     <text x="32" y="363" fill="#8b949e" font-size="11.5">Public repos · pillars</text>
 
     <line x1="205" y1="326" x2="205" y2="368" stroke="#252d3d" stroke-width="1"/>
-    <text x="225" y="344" fill="#e5c886" font-size="22" font-weight="600">1,308</text>
+    <text x="225" y="344" fill="#e5c886" font-size="22" font-weight="600">1,389</text>
     <text x="225" y="363" fill="#8b949e" font-size="11.5">All-time contribs · bluebells</text>
 
     <line x1="408" y1="326" x2="408" y2="368" stroke="#252d3d" stroke-width="1"/>
@@ -156,41 +158,41 @@
 
   <line x1="28" y1="378" x2="792" y2="378" stroke="#202736" stroke-width="1"/>
 
-  <rect x="28.0" y="392" width="174.3" height="4" rx="2" fill="#4f7da8"/>
-  <rect x="202.3" y="392" width="69.7" height="4" fill="#c4855c"/>
-  <rect x="272.0" y="392" width="69.7" height="4" fill="#5da3b8"/>
-  <rect x="341.7" y="392" width="52.3" height="4" rx="2" fill="#5a6578"/>
-  <text x="28" y="414" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Python 10 · Rust 4 · Web 4 · Other 3</text>
+  <rect x="28.0" y="392" width="166.4" height="4" rx="2" fill="#4f7da8"/>
+  <rect x="194.4" y="392" width="83.2" height="4" fill="#c4855c"/>
+  <rect x="277.6" y="392" width="66.5" height="4" fill="#5da3b8"/>
+  <rect x="344.1" y="392" width="49.9" height="4" rx="2" fill="#5a6578"/>
+  <text x="28" y="414" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Python 10 · Rust 5 · Web 4 · Other 3</text>
 
   <g fill="#5b8fb9">
     <rect x="598" y="396" width="4" height="2" opacity="0.2"/>
     <rect x="605" y="396" width="4" height="2" opacity="0.2"/>
-    <rect x="612" y="396" width="4" height="2" opacity="0.2"/>
-    <rect x="619" y="395" width="4" height="3" opacity="0.33"/>
-    <rect x="626" y="393" width="4" height="5" opacity="0.43"/>
+    <rect x="612" y="395" width="4" height="3" opacity="0.33"/>
+    <rect x="619" y="393" width="4" height="5" opacity="0.43"/>
+    <rect x="626" y="395" width="4" height="3" opacity="0.35"/>
     <rect x="633" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="640" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="647" y="394" width="4" height="4" opacity="0.4"/>
-    <rect x="654" y="395" width="4" height="3" opacity="0.37"/>
-    <rect x="661" y="395" width="4" height="3" opacity="0.32"/>
-    <rect x="668" y="395" width="4" height="3" opacity="0.34"/>
+    <rect x="640" y="394" width="4" height="4" opacity="0.4"/>
+    <rect x="647" y="395" width="4" height="3" opacity="0.37"/>
+    <rect x="654" y="395" width="4" height="3" opacity="0.32"/>
+    <rect x="661" y="395" width="4" height="3" opacity="0.34"/>
+    <rect x="668" y="395" width="4" height="3" opacity="0.35"/>
     <rect x="675" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="682" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="689" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="696" y="394" width="4" height="4" opacity="0.39"/>
-    <rect x="703" y="395" width="4" height="3" opacity="0.32"/>
-    <rect x="710" y="392" width="4" height="6" opacity="0.48"/>
-    <rect x="717" y="393" width="4" height="5" opacity="0.44"/>
-    <rect x="724" y="395" width="4" height="3" opacity="0.37"/>
-    <rect x="731" y="393" width="4" height="5" opacity="0.45"/>
-    <rect x="738" y="388" width="4" height="10" opacity="0.61"/>
-    <rect x="745" y="381" width="4" height="17" fill="#7db0d8"/>
-    <rect x="752" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="759" y="396" width="4" height="2" opacity="0.2"/>
-    <rect x="766" y="394" width="4" height="4" opacity="0.42"/>
-    <rect x="773" y="393" width="4" height="5" opacity="0.45"/>
-    <rect x="780" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="787" y="391" width="4" height="7" opacity="0.53"/>
+    <rect x="682" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="689" y="394" width="4" height="4" opacity="0.39"/>
+    <rect x="696" y="395" width="4" height="3" opacity="0.32"/>
+    <rect x="703" y="392" width="4" height="6" opacity="0.48"/>
+    <rect x="710" y="393" width="4" height="5" opacity="0.44"/>
+    <rect x="717" y="395" width="4" height="3" opacity="0.37"/>
+    <rect x="724" y="393" width="4" height="5" opacity="0.45"/>
+    <rect x="731" y="388" width="4" height="10" opacity="0.61"/>
+    <rect x="738" y="381" width="4" height="17" fill="#7db0d8"/>
+    <rect x="745" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="752" y="396" width="4" height="2" opacity="0.2"/>
+    <rect x="759" y="394" width="4" height="4" opacity="0.42"/>
+    <rect x="766" y="393" width="4" height="5" opacity="0.45"/>
+    <rect x="773" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="780" y="385" width="4" height="13" opacity="0.74"/>
+    <rect x="787" y="393" width="4" height="5" opacity="0.45"/>
   </g>
-  <text x="791" y="414" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">28d rhythm · Peak 138/d · Active 4d</text>
+  <text x="791" y="414" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">28d rhythm · Peak 138/d · Active 5d</text>
 </svg>
