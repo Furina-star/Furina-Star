@@ -24,13 +24,13 @@
 ### ⚜️ About Me
 
 - Third-year Computer Science student (BSCS '27) building fast, verifiable systems in **Rust**
-- Crafting interactive tools with **WebAssembly & TypeScript**
+- Learning Ratatui
 - Building native **Linux** desktop software and practical **Python AI** workflows
 - Interested in **Compilers, Interpreters, Runtimes & Operating Systems**
 
 ### 🛠️ Languages & Tools
 
-`Rust` · `Python` · `TypeScript` · `WebAssembly` · `FastAPI` · `GTK4` · `NumPy` · `pandas` · `PostgreSQL` · `Linux` · `Git`
+`Rust` · `Python` · `FastAPI` · `GTK4` · `NumPy` · `pandas` · `Linux` · `Git`
 
 ### 🎭 Featured Projects
 
