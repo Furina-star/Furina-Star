@@ -3,7 +3,7 @@
 
   <text x="28" y="38" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">GitHub stats</text>
   <text x="28" y="56" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">Opera Epiclese · Furina-star · Act III — Interlude</text>
-  <text x="792" y="38" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">889 all-time commits · 26d best streak</text>
+  <text x="792" y="38" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">890 all-time commits · 26d best streak</text>
 
   <path d="M 90 156 Q 190 88 290 124" fill="none" stroke="#283042" stroke-width="1"/>
   <path d="M 530 124 Q 630 88 730 156" fill="none" stroke="#283042" stroke-width="1"/>
@@ -145,7 +145,7 @@
     <text x="32" y="363" fill="#8b949e" font-size="11.5">Public repos · pillars</text>
 
     <line x1="205" y1="326" x2="205" y2="368" stroke="#252d3d" stroke-width="1"/>
-    <text x="225" y="344" fill="#e5c886" font-size="22" font-weight="600">1,398</text>
+    <text x="225" y="344" fill="#e5c886" font-size="22" font-weight="600">1,401</text>
     <text x="225" y="363" fill="#8b949e" font-size="11.5">All-time contribs · bluebells</text>
 
     <line x1="408" y1="326" x2="408" y2="368" stroke="#252d3d" stroke-width="1"/>
@@ -166,34 +166,34 @@
   <text x="28" y="414" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Python 10 · Rust 5 · Web 4 · Other 3</text>
 
   <g fill="#5b8fb9">
-    <rect x="598" y="396" width="4" height="2" opacity="0.2"/>
-    <rect x="605" y="395" width="4" height="3" opacity="0.33"/>
-    <rect x="612" y="393" width="4" height="5" opacity="0.43"/>
+    <rect x="598" y="395" width="4" height="3" opacity="0.33"/>
+    <rect x="605" y="393" width="4" height="5" opacity="0.43"/>
+    <rect x="612" y="395" width="4" height="3" opacity="0.35"/>
     <rect x="619" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="626" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="633" y="394" width="4" height="4" opacity="0.4"/>
-    <rect x="640" y="395" width="4" height="3" opacity="0.37"/>
-    <rect x="647" y="395" width="4" height="3" opacity="0.32"/>
-    <rect x="654" y="395" width="4" height="3" opacity="0.34"/>
+    <rect x="626" y="394" width="4" height="4" opacity="0.4"/>
+    <rect x="633" y="395" width="4" height="3" opacity="0.37"/>
+    <rect x="640" y="395" width="4" height="3" opacity="0.32"/>
+    <rect x="647" y="395" width="4" height="3" opacity="0.34"/>
+    <rect x="654" y="395" width="4" height="3" opacity="0.35"/>
     <rect x="661" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="668" y="395" width="4" height="3" opacity="0.35"/>
-    <rect x="675" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="682" y="394" width="4" height="4" opacity="0.39"/>
-    <rect x="689" y="395" width="4" height="3" opacity="0.32"/>
-    <rect x="696" y="392" width="4" height="6" opacity="0.48"/>
-    <rect x="703" y="393" width="4" height="5" opacity="0.44"/>
-    <rect x="710" y="395" width="4" height="3" opacity="0.37"/>
-    <rect x="717" y="393" width="4" height="5" opacity="0.45"/>
-    <rect x="724" y="388" width="4" height="10" opacity="0.61"/>
-    <rect x="731" y="381" width="4" height="17" fill="#7db0d8"/>
-    <rect x="738" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="745" y="396" width="4" height="2" opacity="0.2"/>
-    <rect x="752" y="394" width="4" height="4" opacity="0.42"/>
-    <rect x="759" y="393" width="4" height="5" opacity="0.45"/>
-    <rect x="766" y="391" width="4" height="7" opacity="0.52"/>
-    <rect x="773" y="385" width="4" height="13" opacity="0.74"/>
-    <rect x="780" y="392" width="4" height="6" opacity="0.46"/>
-    <rect x="787" y="395" width="4" height="3" opacity="0.35"/>
+    <rect x="668" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="675" y="394" width="4" height="4" opacity="0.39"/>
+    <rect x="682" y="395" width="4" height="3" opacity="0.32"/>
+    <rect x="689" y="392" width="4" height="6" opacity="0.48"/>
+    <rect x="696" y="393" width="4" height="5" opacity="0.44"/>
+    <rect x="703" y="395" width="4" height="3" opacity="0.37"/>
+    <rect x="710" y="393" width="4" height="5" opacity="0.45"/>
+    <rect x="717" y="388" width="4" height="10" opacity="0.61"/>
+    <rect x="724" y="381" width="4" height="17" fill="#7db0d8"/>
+    <rect x="731" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="738" y="396" width="4" height="2" opacity="0.2"/>
+    <rect x="745" y="394" width="4" height="4" opacity="0.42"/>
+    <rect x="752" y="393" width="4" height="5" opacity="0.45"/>
+    <rect x="759" y="391" width="4" height="7" opacity="0.52"/>
+    <rect x="766" y="385" width="4" height="13" opacity="0.74"/>
+    <rect x="773" y="392" width="4" height="6" opacity="0.46"/>
+    <rect x="780" y="395" width="4" height="3" opacity="0.36"/>
+    <rect x="787" y="395" width="4" height="3" opacity="0.32"/>
   </g>
-  <text x="791" y="414" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">28d rhythm · Peak 138/d · Active 6d</text>
+  <text x="791" y="414" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">28d rhythm · Peak 138/d · Active 7d</text>
 </svg>
