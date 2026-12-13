@@ -1,4 +1,4 @@
-name: Update Opera Epiclese Stats
+name: Update GitHub Stats
 
 on:
   schedule:
@@ -15,14 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate Opera Epiclese stats SVG
+      - name: Generate GitHub stats SVG
         env:
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
-        run: python3 scripts/generate_stats.py --username Furina-star --output assets/opera-stats.svg
+        run: python3 scripts/generate_stats.py --username Furina-star --output assets/github-stats.svg
 
       - name: Commit updated SVG
         run: |
-          if git diff --quiet -- assets/opera-stats.svg; then
+          if git diff --quiet -- assets/github-stats.svg; then
             echo "Already up to date"
             exit 0
           fi
@@ -30,6 +30,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/opera-stats.svg
-          git commit -m "chore: Update Opera Epiclese GitHub stats"
+          git add assets/github-stats.svg
+          git commit -m "chore: Update GitHub stats"
           git push

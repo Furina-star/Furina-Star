@@ -1,4 +1,4 @@
-"""Fetch all-time GitHub profile metrics and render the 5-Act Opera Epiclese stats SVG."""
+"""Fetch all-time GitHub profile metrics and render the flat 3-panel stats SVG."""
 
 import argparse
 import dataclasses
@@ -52,37 +52,7 @@ LANG_PALETTE = {
 }
 
 WEB_LANGUAGES = {"TypeScript", "JavaScript", "HTML", "CSS"}
-
-NOTE_SLOTS = [
-    (338, 128, True),
-    (482, 130, True),
-    (372, 108, False),
-    (448, 110, False),
-    (296, 146, True),
-    (524, 148, False),
-    (254, 162, False),
-    (566, 162, True),
-    (356, 92, True),
-    (464, 94, False),
-]
-
-STAR_SLOTS = [
-    (132, 110, 6.0),
-    (688, 110, 6.0),
-    (410, 68, 7.0),
-    (220, 86, 4.8),
-    (600, 86, 4.8),
-    (100, 148, 4.4),
-    (720, 148, 4.4),
-    (275, 64, 4.2),
-    (545, 64, 4.2),
-    (176, 132, 3.8),
-    (644, 132, 3.8),
-    (344, 54, 4.0),
-    (476, 54, 4.0),
-    (74, 118, 3.6),
-    (746, 118, 3.6),
-]
+MONTH_ABBR = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -96,55 +66,9 @@ class ProfileStats:
     best_streak: int
     current_streak: int
     peak_day: int
+    active_days: int
     languages: list[tuple[str, int, str]]
-    last_28_days: list[int]
-
-
-# Project normalized courtyard coordinates (u, v in [0, 1]) onto the 660px-wide isometric diamond.
-def iso(u: float, v: float) -> tuple[float, float]:
-    return (410.0 + 330.0 * (u - v), 102.0 + 98.0 * (u + v))
-
-
-# Generate 165 deterministic, well-spaced terrace positions strictly inside the courtyard diamond.
-def _build_bluebell_slots() -> list[tuple[float, float, int]]:
-    slots: list[tuple[float, float, int]] = []
-
-    def halton(idx: int, base: int) -> float:
-        factor = 1.0
-        result = 0.0
-        n = idx
-        while n > 0:
-            factor /= base
-            result += factor * (n % base)
-            n //= base
-        return result
-
-    idx = 1
-    while len(slots) < 165 and idx < 4000:
-        u = 0.07 + 0.86 * halton(idx, 2)
-        v = 0.07 + 0.86 * halton(idx, 3)
-        idx += 1
-
-        # Keep clear of back colonnade rim, center terrace, curved promenade, and wing pools.
-        if u < 0.14 or v < 0.14 or u > 0.89 or v > 0.89:
-            continue
-        if 0.32 <= u <= 0.68 and 0.32 <= v <= 0.68:
-            continue
-        if abs((u + v) - 1.0) < 0.115:
-            continue
-        if 0.15 <= u <= 0.37 and 0.60 <= v <= 0.84:
-            continue
-        if 0.60 <= u <= 0.84 and 0.15 <= v <= 0.37:
-            continue
-
-        x, y = iso(u, v)
-        if any((x - sx) ** 2 + (y - sy) ** 2 < 81.0 for sx, sy, _ in slots):
-            continue
-        slots.append((round(x, 1), round(y, 1), idx))
-    return slots
-
-
-BLUEBELL_SLOTS = _build_bluebell_slots()
+    monthly_contributions: list[tuple[str, int]]
 
 
 # Execute one GraphQL request against GitHub API and validate errors.
@@ -156,7 +80,7 @@ def _post_graphql(query: str, variables: dict, token: str) -> dict:
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "opera-stats-generator",
+            "User-Agent": "github-stats-generator",
         },
         method="POST",
     )
@@ -221,6 +145,60 @@ def _compute_streaks(days: list[int]) -> tuple[int, int]:
     return best, current
 
 
+# Aggregate daily calendar entries into the latest 12 chronological month buckets.
+def _aggregate_monthly_contributions(day_entries: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    totals: dict[tuple[int, int], int] = {}
+    for date_str, count in day_entries:
+        if len(date_str) < 7 or date_str[4] != "-":
+            continue
+        try:
+            year = int(date_str[:4])
+            month = int(date_str[5:7])
+        except ValueError:
+            continue
+        if not 1 <= month <= 12:
+            continue
+        key = (year, month)
+        totals[key] = totals.get(key, 0) + count
+
+    if not totals:
+        return [(MONTH_ABBR[m], 0) for m in range(1, 13)]
+
+    keys = sorted(totals)[-12:]
+    while len(keys) < 12:
+        year, month = keys[0]
+        month -= 1
+        if month == 0:
+            month = 12
+            year -= 1
+        keys.insert(0, (year, month))
+
+    return [(MONTH_ABBR[month], totals.get((year, month), 0)) for year, month in keys]
+
+
+# Compute an even, clean Y-axis ceiling >= peak for crisp mid-line division.
+def _nice_axis_max(peak: int) -> int:
+    if peak < 10:
+        return 10
+    scale = 10 ** int(math.floor(math.log10(peak)))
+    step = max(2, scale // 5)
+    return int(math.ceil(peak / step) * step)
+
+
+# Allocate integer percentages summing to 100 using largest-remainder rounding.
+def _largest_remainder_percents(counts: list[int]) -> list[int]:
+    total = sum(counts)
+    if total <= 0:
+        return [0] * len(counts)
+    exact = [(c * 100.0) / total for c in counts]
+    floors = [int(x) for x in exact]
+    remainder = 100 - sum(floors)
+    order = sorted(range(len(counts)), key=lambda i: (exact[i] - floors[i], counts[i]), reverse=True)
+    for idx in order[:remainder]:
+        floors[idx] += 1
+    return floors
+
+
 # Aggregate GraphQL payload into normalized all-time ProfileStats.
 def parse_graphql_payload(payload: dict, username: str) -> ProfileStats:
     user = (payload.get("data") or payload).get("user")
@@ -269,11 +247,16 @@ def parse_graphql_payload(payload: dict, username: str) -> ProfileStats:
         all_time_commits = int(cc.get("totalCommitContributions") or 0)
         all_time_contribs = int(cal.get("totalContributions") or 0)
 
-    days = [int(d.get("contributionCount") or 0) for w in cal.get("weeks", []) for d in w.get("contributionDays", [])]
-    best_streak, current_streak = _compute_streaks(days)
-    peak_day = max(days) if days else 0
-    tail = days[-28:]
-    last_28_days = ([0] * max(0, 28 - len(tail))) + tail
+    day_entries = [
+        (str(d.get("date") or ""), int(d.get("contributionCount") or 0))
+        for w in cal.get("weeks", [])
+        for d in w.get("contributionDays", [])
+    ]
+    day_counts = [count for _, count in day_entries]
+    best_streak, current_streak = _compute_streaks(day_counts)
+    peak_day = max(day_counts) if day_counts else 0
+    active_days = sum(1 for count in day_counts if count > 0)
+    monthly_contributions = _aggregate_monthly_contributions(day_entries)
 
     return ProfileStats(
         username=username,
@@ -285,371 +268,181 @@ def parse_graphql_payload(payload: dict, username: str) -> ProfileStats:
         best_streak=best_streak,
         current_streak=current_streak,
         peak_day=peak_day,
+        active_days=active_days,
         languages=languages,
-        last_28_days=last_28_days,
+        monthly_contributions=monthly_contributions,
     )
 
 
-# Map all-time contribution count to one of the 5 Opera Epiclese Acts.
-def determine_act(all_time_contributions: int) -> tuple[int, str]:
-    if all_time_contributions < 250:
-        return (1, "Act I — Prologue")
-    if all_time_contributions < 1000:
-        return (2, "Act II — Overture")
-    if all_time_contributions < 2500:
-        return (3, "Act III — Interlude")
-    if all_time_contributions < 6000:
-        return (4, "Act IV — Crescendo")
-    return (5, "Act V — Grand Finale")
+# Render the 12-month flat area chart, dots, and axis labels inside Panel 1.
+def _render_activity_panel(stats: ProfileStats) -> str:
+    months = stats.monthly_contributions
+    max_month = max((val for _, val in months), default=0)
+    axis_max = _nice_axis_max(max_month)
+    axis_mid = axis_max // 2
 
+    x_start, x_end = 52.0, 796.0
+    y_top, y_base = 54.0, 138.0
+    span_x = (x_end - x_start) / max(1, len(months) - 1)
 
-# Render one 3D isometric marble column at base (cx, cy) with optional gold Act V finial.
-def _render_pillar(cx: float, cy: float, height: float, cap_color: str, gilded: bool) -> str:
-    top_y = cy - height
-    plinth = f'<polygon points="{cx - 8:.1f},{cy - 2:.1f} {cx:.1f},{cy - 5:.1f} {cx + 8:.1f},{cy - 2:.1f} {cx:.1f},{cy + 1:.1f}" fill="#3d4a61"/>'
-    left_face = f'<polygon points="{cx - 5.5:.1f},{top_y:.1f} {cx:.1f},{top_y + 2.2:.1f} {cx:.1f},{cy - 1:.1f} {cx - 5.5:.1f},{cy - 3.2:.1f}" fill="#3b475e"/>'
-    right_face = f'<polygon points="{cx:.1f},{top_y + 2.2:.1f} {cx + 5.5:.1f},{top_y:.1f} {cx + 5.5:.1f},{cy - 3.2:.1f} {cx:.1f},{cy - 1:.1f}" fill="#293244"/>'
-    cap = f'<polygon points="{cx - 6.5:.1f},{top_y - 3:.1f} {cx:.1f},{top_y - 6:.1f} {cx + 6.5:.1f},{top_y - 3:.1f} {cx:.1f},{top_y:.1f}" fill="{cap_color}"/>'
-    finial = ""
-    if gilded:
-        finial = f'<polygon points="{cx:.1f},{top_y - 10:.1f} {cx + 2.2:.1f},{top_y - 6:.1f} {cx:.1f},{top_y - 4.5:.1f} {cx - 2.2:.1f},{top_y - 6:.1f}" fill="#e5c886"/>'
-    return f'<g data-role="pillar">{plinth}{left_face}{right_face}{cap}{finial}</g>'
+    points: list[tuple[float, float, str, int]] = []
+    for idx, (label, val) in enumerate(months):
+        x = x_start + idx * span_x
+        y = y_base - (val / axis_max) * (y_base - y_top)
+        points.append((round(x, 1), round(y, 1), label, val))
 
+    # Horizontal-tangent cubic curves keep flat zero runs from dipping below the baseline.
+    dx = 26.0
+    segments = [f"M {points[0][0]} {points[0][1]}"]
+    for i in range(1, len(points)):
+        x0, y0, _, _ = points[i - 1]
+        x1, y1, _, _ = points[i]
+        segments.append(f"C {x0 + dx:.1f} {y0:.1f}, {x1 - dx:.1f} {y1:.1f}, {x1:.1f} {y1:.1f}")
+    line_path = " ".join(segments)
+    area_path = f"{line_path} L {points[-1][0]} {y_base:.0f} L {points[0][0]} {y_base:.0f} Z"
 
-# Render one crisp stemmed Lumidouce bluebell at (x, y) without blur filters.
-def _render_bluebell(x: float, y: float, variant: int, allow_gold_tip: bool) -> str:
-    stem = f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y - 10:.1f}" stroke="#4c6b82" stroke-width="1.25"/>'
-    tip_color = "#e5c886" if (allow_gold_tip and variant % 13 == 0) else "#5b8fb9"
-    if variant % 2 == 0:
-        petals = (
-            f'<circle cx="{x - 2.0:.1f}" cy="{y - 10.8:.1f}" r="2.1" fill="#7db0d8"/>'
-            f'<circle cx="{x + 2.0:.1f}" cy="{y - 10.8:.1f}" r="2.1" fill="#a9cceb"/>'
-            f'<circle cx="{x}" cy="{y - 13.0:.1f}" r="1.9" fill="{tip_color}"/>'
-        )
-    else:
-        petals = (
-            f'<circle cx="{x - 1.8:.1f}" cy="{y - 10.6:.1f}" r="1.9" fill="#a9cceb"/>'
-            f'<circle cx="{x + 1.8:.1f}" cy="{y - 10.6:.1f}" r="1.9" fill="#7db0d8"/>'
-            f'<circle cx="{x}" cy="{y - 12.6:.1f}" r="1.5" fill="{tip_color}"/>'
-        )
-    return f'<g data-role="bluebell">{stem}{petals}</g>'
-
-
-# Render one flat-shaded musical note glyph for pull request activity.
-def _render_note(x: float, y: float, beamed: bool) -> str:
-    if beamed:
-        return (
-            f'<g data-role="note" fill="#a9cceb" stroke="#a9cceb">'
-            f'<path d="M {x} {y} v -12 l 9 -2.2 v 11" fill="none" stroke-width="1.4"/>'
-            f'<ellipse cx="{x - 2.2}" cy="{y}" rx="2.4" ry="1.7" stroke="none"/>'
-            f'<ellipse cx="{x + 6.8}" cy="{y - 2.2}" rx="2.4" ry="1.7" stroke="none"/>'
-            f'</g>'
-        )
-    return (
-        f'<g data-role="note" fill="#a9cceb" stroke="#a9cceb">'
-        f'<path d="M {x} {y} v -10" fill="none" stroke-width="1.3"/>'
-        f'<ellipse cx="{x - 2.1}" cy="{y}" rx="2.2" ry="1.6" stroke="none"/>'
-        f'</g>'
-    )
-
-
-# Render one crisp 4-point golden starlight crest at (x, y).
-def _render_star(x: float, y: float, radius: float) -> str:
-    inner = round(radius * 0.28, 2)
-    pts = (
-        f"{x},{y - radius} {x + inner},{y - inner} {x + radius},{y} "
-        f"{x + inner},{y + inner} {x},{y + radius} {x - inner},{y + inner} "
-        f"{x - radius},{y} {x - inner},{y - inner}"
-    )
-    return f'<g data-role="star"><polygon points="{pts}" fill="#e5c886"/></g>'
-
-
-# Assign language colors proportionally across visible courtyard pillars.
-def _pillar_colors(languages: list[tuple[str, int, str]], count: int) -> list[str]:
-    if count <= 0:
-        return []
-    total = sum(c for _, c, _ in languages)
-    if total <= 0:
-        return ["#4f7da8"] * count
-
-    colors: list[str] = []
-    for _, lang_count, color in languages:
-        share = max(1, round((lang_count / total) * count)) if lang_count > 0 else 0
-        colors.extend([color] * share)
-    if len(colors) < count:
-        colors.extend([languages[0][2]] * (count - len(colors)))
-    return colors[:count]
-
-
-# Render skyline silhouettes and Opera landmarks unlocked across Acts III-V.
-def _render_skyline(act: int) -> str:
-    lines = [
-        '<path d="M 90 156 Q 190 88 290 124" fill="none" stroke="#283042" stroke-width="1"/>',
-        '<path d="M 530 124 Q 630 88 730 156" fill="none" stroke="#283042" stroke-width="1"/>',
-    ]
-    if act >= 3:
-        lines.append('<path d="M 318 96 Q 410 46 502 96" fill="none" stroke="#2f3a50" stroke-width="1.1"/>')
-    if act >= 4:
-        lines.append(
-            '<g data-role="proscenium">'
-            '<path d="M 326 116 C 326 52, 494 52, 494 116" fill="none" stroke="#3b4963" stroke-width="2.2"/>'
-            '<path d="M 336 116 C 336 62, 484 62, 484 116" fill="none" stroke="#4c5d7d" stroke-width="1.1"/>'
-            '<line x1="322" y1="116" x2="342" y2="116" stroke="#3b4963" stroke-width="2"/>'
-            '<line x1="478" y1="116" x2="498" y2="116" stroke="#3b4963" stroke-width="2"/>'
-            '</g>'
-        )
-    if act >= 5:
-        lines.append(
-            '<g data-role="opera-dome">'
-            '<path d="M 358 68 C 358 26, 462 26, 462 68" fill="#202838" stroke="#4f6080" stroke-width="1.3"/>'
-            '<line x1="410" y1="36" x2="410" y2="20" stroke="#e5c886" stroke-width="1.4"/>'
-            '<polygon points="410,14 414,20 410,24 406,20" fill="#e5c886"/>'
-            '<line x1="312" y1="114" x2="312" y2="76" stroke="#3d4c66" stroke-width="1.4"/>'
-            '<polygon points="312,68 315,76 309,76" fill="#4f6080"/>'
-            '<line x1="508" y1="114" x2="508" y2="76" stroke="#3d4c66" stroke-width="1.4"/>'
-            '<polygon points="508,68 511,76 505,76" fill="#4f6080"/>'
-            '</g>'
-        )
-    return "\n  ".join(lines)
-
-
-# Render Act-specific courtyard architecture (promenade, balustrade, reflecting pools, lecterns).
-def _render_courtyard_extras(act: int) -> str:
-    extras: list[str] = []
-    if act >= 2:
-        extras.append(
-            '<path d="M 152 214 C 245 204, 312 184, 410 194 C 508 204, 578 182, 668 184 '
-            'L 686 194 C 588 196, 514 220, 410 210 C 308 200, 244 218, 174 228 Z" fill="#495264" opacity="0.62"/>'
-        )
-        t_top, t_right, t_bot, t_left = iso(0.32, 0.32), iso(0.68, 0.32), iso(0.68, 0.68), iso(0.32, 0.68)
-        extras.append(
-            f'<polygon points="{t_top[0]},{t_top[1]} {t_right[0]},{t_right[1]} {t_bot[0]},{t_bot[1]} {t_left[0]},{t_left[1]}" '
-            f'fill="#283142" stroke="#3d4a62" stroke-width="0.9"/>'
-        )
-    if act >= 3:
-        b_l, b_c, b_r = iso(0.06, 0.62), iso(0.06, 0.06), iso(0.62, 0.06)
-        obelisks = []
-        for ou, ov in [(0.05, 0.90), (0.90, 0.05)]:
-            ox, oy = iso(ou, ov)
-            obelisks.append(f'<polygon points="{ox - 4},{oy} {ox},{oy - 18} {ox + 4},{oy} {ox},{oy + 2}" fill="#3c495e"/>')
-        extras.append(
-            f'<g data-role="balustrade">'
-            f'<polyline points="{b_l[0]},{b_l[1]} {b_c[0]},{b_c[1]} {b_r[0]},{b_r[1]}" fill="none" stroke="#45536b" stroke-width="2.2"/>'
-            f'{"".join(obelisks)}</g>'
-        )
-    if act >= 4:
-        for u0, u1, v0, v1 in [(0.16, 0.35, 0.62, 0.82), (0.62, 0.82, 0.16, 0.35)]:
-            q1, q2, q3, q4 = iso(u0, v0), iso(u1, v0), iso(u1, v1), iso(u0, v1)
-            ripple = ""
-            if act >= 5:
-                mx, my = iso((u0 + u1) / 2, (v0 + v1) / 2)
-                ripple = f'<ellipse cx="{mx:.1f}" cy="{my:.1f}" rx="18" ry="6" fill="none" stroke="#a9cceb" stroke-opacity="0.45" stroke-width="0.8"/>'
-            extras.append(
-                f'<g data-role="reflecting-pool">'
-                f'<polygon points="{q1[0]:.1f},{q1[1]:.1f} {q2[0]:.1f},{q2[1]:.1f} {q3[0]:.1f},{q3[1]:.1f} {q4[0]:.1f},{q4[1]:.1f}" '
-                f'fill="#355a7a" stroke="#5b8fb9" stroke-width="0.9"/>{ripple}</g>'
+    peak_idx = max(range(len(points)), key=lambda i: points[i][3]) if max_month > 0 else -1
+    dots_svg: list[str] = []
+    labels_svg: list[str] = []
+    for idx, (x, y, label, val) in enumerate(points):
+        if idx == peak_idx:
+            dots_svg.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#e5c886"/>')
+            peak_y = max(44.0, y - 9.0)
+            dots_svg.append(
+                f'<text x="{x}" y="{peak_y:.1f}" text-anchor="middle" fill="#e5c886" '
+                f'font-family="\'Segoe UI\', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">{val:,}</text>'
             )
-        for lu, lv in [(0.26, 0.48), (0.48, 0.26)]:
-            lx, ly = iso(lu, lv)
-            extras.append(
-                f'<rect x="{lx - 2:.1f}" y="{ly - 10:.1f}" width="4" height="10" fill="#46546b"/>'
-                f'<polygon points="{lx - 5:.1f},{ly - 11:.1f} {lx + 5:.1f},{ly - 13:.1f} {lx + 5:.1f},{ly - 9:.1f} {lx - 5:.1f},{ly - 7:.1f}" fill="#e5c886" opacity="0.85"/>'
-            )
-    return "\n  ".join(extras)
-
-
-# Render the tiered Fontaine fountain scaled by Act and contribution momentum.
-def _render_fountain(act: int, all_time_contributions: int) -> str:
-    parts = [
-        '<ellipse cx="410" cy="200" rx="64" ry="26" fill="#252e3e" stroke="#425169" stroke-width="1.2"/>',
-        '<ellipse cx="410" cy="198" rx="55" ry="21" fill="#3d6588"/>',
-        '<ellipse cx="410" cy="198" rx="40" ry="15" fill="none" stroke="#7db0d8" stroke-opacity="0.5" stroke-width="0.9"/>',
-    ]
-    if all_time_contributions <= 0:
-        parts.append('<polygon points="404,196 416,196 412,174 408,174" fill="#374357"/>')
-        parts.append('<g data-role="fountain-arc" data-apex-y="174.0"></g>')
-        return "\n  ".join(parts)
-
-    energy = min(1.0, math.log1p(all_time_contributions) / math.log1p(7000))
-    if act == 1:
-        apex_y = round(164.0 - 12.0 * energy, 1)
-        parts.append('<polygon points="404,196 416,196 412,174 408,174" fill="#374357"/>')
-        parts.append(
-            f'<g data-role="fountain-arc" data-apex-y="{apex_y}" fill="none" stroke="#7db0d8" stroke-width="1.2" stroke-linecap="round">'
-            f'<path d="M 410 174 Q 396 {apex_y} 384 194"/><path d="M 410 174 Q 424 {apex_y} 436 194"/>'
-            f'</g>'
-        )
-    elif act in (2, 3):
-        apex_y = round(128.0 - 20.0 * energy, 1)
-        parts.extend([
-            '<polygon points="402,196 418,196 414,166 406,166" fill="#374357"/>',
-            '<ellipse cx="410" cy="166" rx="22" ry="8.5" fill="#2a3548" stroke="#4f5f7a" stroke-width="1"/>',
-            '<ellipse cx="410" cy="165" rx="16" ry="6" fill="#5b8fb9"/>',
-            '<polygon points="407,164 413,164 411,144 409,144" fill="#4f5f7a"/>',
-            f'<g data-role="fountain-arc" data-apex-y="{apex_y}" fill="none" stroke="#7db0d8" stroke-width="1.3" stroke-linecap="round">'
-            f'<path d="M 410 144 Q 392 {apex_y} 374 192"/><path d="M 410 144 Q 428 {apex_y} 446 192"/>'
-            f'<path d="M 410 144 Q 400 {apex_y + 14:.1f} 394 164" stroke="#a9cceb"/>'
-            f'<path d="M 410 144 Q 420 {apex_y + 14:.1f} 426 164" stroke="#a9cceb"/>'
-            f'<line x1="410" y1="144" x2="410" y2="{apex_y + 8:.1f}" stroke="#a9cceb"/>'
-            f'</g>',
-        ])
-    else:
-        apex_y = round(106.0 - 18.0 * energy, 1)
-        parts.extend([
-            '<polygon points="400,196 420,196 415,164 405,164" fill="#374357"/>',
-            '<ellipse cx="410" cy="164" rx="24" ry="9" fill="#2a3548" stroke="#4f5f7a" stroke-width="1"/>',
-            '<ellipse cx="410" cy="163" rx="18" ry="6.5" fill="#5b8fb9"/>',
-            '<polygon points="406,162 414,162 412,142 408,142" fill="#3d4a61"/>',
-            '<ellipse cx="410" cy="142" rx="13" ry="5" fill="#2a3548" stroke="#607394" stroke-width="0.9"/>',
-            '<ellipse cx="410" cy="141" rx="9" ry="3.5" fill="#7db0d8"/>',
-            '<polygon points="408,140 412,140 411,126 409,126" fill="#4f5f7a"/>',
-            f'<g data-role="fountain-arc" data-apex-y="{apex_y}" fill="none" stroke="#7db0d8" stroke-width="1.35" stroke-linecap="round">'
-            f'<path d="M 410 126 Q 382 {apex_y} 364 192"/><path d="M 410 126 Q 438 {apex_y} 456 192"/>'
-            f'<path d="M 410 126 Q 394 {apex_y + 10:.1f} 390 162" stroke="#a9cceb"/>'
-            f'<path d="M 410 126 Q 426 {apex_y + 10:.1f} 430 162" stroke="#a9cceb"/>'
-            f'<line x1="410" y1="126" x2="410" y2="{apex_y + 4:.1f}" stroke="#a9cceb"/>'
-            f'</g>',
-        ])
-    return "\n  ".join(parts)
-
-
-# Render the complete 5-Act Opera Epiclese matte editorial SVG string.
-def render_opera_svg(stats: ProfileStats) -> str:
-    safe_user = html.escape(stats.username)
-    act, act_name = determine_act(stats.all_time_contributions)
-
-    pillar_count = 0 if stats.public_repos <= 0 else min(16, max(2, 2 * round(1.18 * math.sqrt(stats.public_repos))))
-    half = pillar_count // 2
-    slots: list[tuple[float, float]] = []
-    for i in range(half):
-        t = 0.14 + (0.64 * i / max(1, half - 1)) if half > 1 else 0.35
-        slots.append(iso(0.08, t))
-        slots.append(iso(t, 0.08))
-    slots.sort(key=lambda pt: pt[1])
-
-    colors = _pillar_colors(stats.languages, len(slots))
-    pillar_height = 24.0 + act * 3.5
-    pillars_svg = "\n  ".join(
-        _render_pillar(px, py, pillar_height + (idx % 2) * 2.0, colors[idx], gilded=(act == 5))
-        for idx, (px, py) in enumerate(slots)
-    )
-
-    if stats.all_time_contributions <= 0:
-        flower_count = 0
-    else:
-        ratio = min(stats.all_time_contributions, 7000) / 7000.0
-        flower_count = min(160, max(3, round(160 * (ratio ** 0.34))))
-    chosen_flowers = sorted(BLUEBELL_SLOTS[:flower_count], key=lambda pt: pt[1])
-    flowers_svg = "\n  ".join(
-        _render_bluebell(x, y, var, allow_gold_tip=(act == 5))
-        for x, y, var in chosen_flowers
-    )
-
-    note_count = 0 if stats.pull_requests <= 0 else min(len(NOTE_SLOTS), max(1, round(0.85 * math.sqrt(stats.pull_requests))))
-    notes_svg = "\n  ".join(_render_note(x, y, beamed) for x, y, beamed in NOTE_SLOTS[:note_count])
-
-    star_count = 0 if stats.stars <= 0 else min(len(STAR_SLOTS), max(1, round(1.55 * math.sqrt(stats.stars))))
-    stars_svg = "\n  ".join(_render_star(x, y, rad) for x, y, rad in STAR_SLOTS[:star_count])
-
-    # Render flat 4px segmented language bar across width=366.
-    bar_width = 366.0
-    total_lang = sum(c for _, c, _ in stats.languages)
-    if total_lang > 0:
-        segments = []
-        cursor_x = 28.0
-        for idx, (_, count, color) in enumerate(stats.languages):
-            seg_w = (bar_width - (cursor_x - 28.0)) if idx == len(stats.languages) - 1 else round(bar_width * (count / total_lang), 1)
-            rx_attr = ' rx="2"' if idx in (0, len(stats.languages) - 1) else ""
-            segments.append(f'<rect x="{cursor_x:.1f}" y="392" width="{max(2.0, seg_w):.1f}" height="4"{rx_attr} fill="{color}"/>')
-            cursor_x += seg_w
-        lang_bar_svg = "\n  ".join(segments)
-        lang_legend = html.escape(" · ".join(f"{name} {count}" for name, count, _ in stats.languages))
-    else:
-        lang_bar_svg = f'<rect x="28" y="392" width="{int(bar_width)}" height="4" rx="2" fill="#2a3242"/>'
-        lang_legend = "No public language data yet"
-
-    # Render flat 28-day sparkline bars anchored along baseline y=398.
-    spark_max = max(stats.last_28_days) if stats.last_28_days else 0
-    spark_bars = []
-    for idx, count in enumerate(stats.last_28_days):
-        bx = 598 + idx * 7
-        if spark_max > 0 and count > 0:
-            ratio = count / spark_max
-            bh = max(3, round(2 + 15 * ratio))
-            by = 398 - bh
-            if count == spark_max:
-                spark_bars.append(f'<rect x="{bx}" y="{by}" width="4" height="{bh}" fill="#7db0d8"/>')
-            else:
-                op = round(0.32 + 0.58 * ratio, 2)
-                spark_bars.append(f'<rect x="{bx}" y="{by}" width="4" height="{bh}" opacity="{op}"/>')
+            labels_svg.append(f'<text x="{x}" y="155" fill="#e6edf3">{html.escape(label)}</text>')
+        elif val > 0:
+            dots_svg.append(f'<circle cx="{x}" cy="{y}" r="2.5" fill="#5da3b8"/>')
+            labels_svg.append(f'<text x="{x}" y="155">{html.escape(label)}</text>')
         else:
-            spark_bars.append(f'<rect x="{bx}" y="396" width="4" height="2" opacity="0.2"/>')
-    spark_svg = "\n    ".join(spark_bars)
+            dots_svg.append(f'<circle cx="{x}" cy="{y}" r="2" fill="#3a4559"/>')
+            labels_svg.append(f'<text x="{x}" y="155">{html.escape(label)}</text>')
 
-    p_top, p_right, p_bot, p_left = iso(0, 0), iso(1, 0), iso(1, 1), iso(0, 1)
-    slab_svg = (
-        f'<polygon points="{p_left[0]},{p_left[1]} {p_bot[0]},{p_bot[1]} {p_bot[0]},{p_bot[1] + 12} {p_left[0]},{p_left[1] + 12}" fill="#232b3a"/>\n  '
-        f'<polygon points="{p_bot[0]},{p_bot[1]} {p_right[0]},{p_right[1]} {p_right[0]},{p_right[1] + 12} {p_bot[0]},{p_bot[1] + 12}" fill="#1a202c"/>\n  '
-        f'<polygon points="{p_top[0]},{p_top[1]} {p_right[0]},{p_right[1]} {p_bot[0]},{p_bot[1]} {p_left[0]},{p_left[1]}" fill="#303a4c" stroke="#3c485e" stroke-width="1"/>'
+    header_left = html.escape(f"· {stats.all_time_contributions:,} all-time")
+    header_right = html.escape(
+        f"{stats.all_time_commits:,} commits · Peak {stats.peak_day:,}/d · {stats.active_days} active days"
     )
 
-    subtitle = html.escape(f"Opera Epiclese · {stats.username} · {act_name}")
-    header_right = html.escape(f"{stats.all_time_commits:,} all-time commits · {stats.best_streak}d best streak")
-    rhythm_caption = html.escape(f"28d rhythm · Peak {stats.peak_day}/d · Active {stats.current_streak}d")
+    return f'''  <rect x="0" y="0" width="820" height="168" rx="10" fill="#181d27"/>
+  <text x="22" y="28" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Activity</text>
+  <text x="78" y="28" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5">{header_left}</text>
+  <text x="798" y="28" text-anchor="end" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">{header_right}</text>
 
-    return f'''<svg viewBox="0 0 820 440" width="820" height="440" data-act="{act}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{subtitle}">
-  <rect x="0.5" y="0.5" width="819" height="439" rx="12" fill="#181d27" stroke="#252c3b"/>
+  <line x1="50" y1="54" x2="796" y2="54" stroke="#222a3a" stroke-dasharray="3 4"/>
+  <line x1="50" y1="96" x2="796" y2="96" stroke="#222a3a" stroke-dasharray="3 4"/>
+  <line x1="50" y1="138" x2="796" y2="138" stroke="#252d3c"/>
+  <g fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" text-anchor="end">
+    <text x="42" y="57">{axis_max:,}</text>
+    <text x="42" y="99">{axis_mid:,}</text>
+    <text x="42" y="141">0</text>
+  </g>
 
-  <text x="28" y="38" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="600">GitHub stats</text>
-  <text x="28" y="56" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">{subtitle}</text>
-  <text x="792" y="38" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">{header_right}</text>
+  <path d="{area_path}" fill="#4f7da8" fill-opacity="0.14"/>
+  <path d="{line_path}" fill="none" stroke="#5da3b8" stroke-width="2" stroke-linecap="round"/>
 
-  {_render_skyline(act)}
-  {slab_svg}
-  {_render_courtyard_extras(act)}
-  {pillars_svg}
-  {_render_fountain(act, stats.all_time_contributions)}
-  {flowers_svg}
-  {notes_svg}
-  {stars_svg}
+  <g>
+    {" ".join(dots_svg)}
+  </g>
+  <g fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">
+    {" ".join(labels_svg)}
+  </g>'''
 
-  <line x1="28" y1="312" x2="792" y2="312" stroke="#2a3242" stroke-width="1"/>
 
+# Render the borderless 2x2 KPI tiles and streak footer inside Panel 2.
+def _render_overview_panel(stats: ProfileStats) -> str:
+    tiles = [
+        (18, 216, f"{stats.public_repos:,}", "Public Repos", "#e6edf3"),
+        (206, 216, f"{stats.pull_requests:,}", "Pull Requests", "#e6edf3"),
+        (18, 268, f"{stats.stars:,}", "Stars", "#e6edf3"),
+        (206, 268, f"{stats.best_streak}d", "Best Streak", "#e5c886"),
+    ]
+    tiles_svg: list[str] = []
+    for tx, ty, val_text, label_text, val_color in tiles:
+        label_x = tx + 14 + max(36, len(val_text) * 11 + 10)
+        tiles_svg.append(
+            f'    <rect x="{tx}" y="{ty}" width="180" height="44" rx="8" fill="#121720"/>\n'
+            f'    <text x="{tx + 14}" y="{ty + 27}" fill="{val_color}" font-size="18" font-weight="700">{html.escape(val_text)}</text>\n'
+            f'    <text x="{label_x}" y="{ty + 26}" fill="#8b949e" font-size="11.5">{html.escape(label_text)}</text>'
+        )
+
+    footer = html.escape(f"Current streak: {stats.current_streak}d · All-time commits: {stats.all_time_commits:,}")
+    return f'''  <rect x="0" y="180" width="404" height="160" rx="10" fill="#181d27"/>
+  <text x="20" y="205" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Overview &amp; Streaks</text>
   <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
-    <text x="32" y="344" fill="#e5c886" font-size="22" font-weight="600">{stats.public_repos:,}</text>
-    <text x="32" y="363" fill="#8b949e" font-size="11.5">Public repos · pillars</text>
-
-    <line x1="205" y1="326" x2="205" y2="368" stroke="#252d3d" stroke-width="1"/>
-    <text x="225" y="344" fill="#e5c886" font-size="22" font-weight="600">{stats.all_time_contributions:,}</text>
-    <text x="225" y="363" fill="#8b949e" font-size="11.5">All-time contribs · bluebells</text>
-
-    <line x1="408" y1="326" x2="408" y2="368" stroke="#252d3d" stroke-width="1"/>
-    <text x="428" y="344" fill="#e5c886" font-size="22" font-weight="600">{stats.pull_requests:,}</text>
-    <text x="428" y="363" fill="#8b949e" font-size="11.5">Pull requests · notes</text>
-
-    <line x1="600" y1="326" x2="600" y2="368" stroke="#252d3d" stroke-width="1"/>
-    <text x="620" y="344" fill="#e5c886" font-size="22" font-weight="600">{stats.stars:,}</text>
-    <text x="620" y="363" fill="#8b949e" font-size="11.5">Stars · starlight</text>
+{chr(10).join(tiles_svg)}
   </g>
+  <text x="20" y="328" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">{footer}</text>'''
 
-  <line x1="28" y1="378" x2="792" y2="378" stroke="#202736" stroke-width="1"/>
 
-  {lang_bar_svg}
-  <text x="28" y="414" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">{lang_legend}</text>
+# Render the flat language donut and percentage legend inside Panel 3.
+def _render_languages_panel(stats: ProfileStats) -> str:
+    total_repos = sum(count for _, count, _ in stats.languages)
+    radius = 38.0
+    circ = 2.0 * math.pi * radius
 
-  <g fill="#5b8fb9">
-    {spark_svg}
+    arcs_svg = ['    <circle cx="492" cy="272" r="38" stroke="#121720"/>']
+    legend_svg: list[str] = []
+
+    if total_repos > 0:
+        counts = [count for _, count, _ in stats.languages]
+        percents = _largest_remainder_percents(counts)
+        offset = 0.0
+        for idx, ((name, count, color), pct) in enumerate(zip(stats.languages, percents)):
+            seg_total = (count / total_repos) * circ
+            if len(stats.languages) == 1:
+                dash = circ
+            else:
+                dash = max(1.0, seg_total - 2.0)
+            arcs_svg.append(
+                f'    <circle cx="492" cy="272" r="38" stroke="{color}" '
+                f'stroke-dasharray="{dash:.2f} {circ:.2f}" stroke-dashoffset="{-offset:.2f}"/>'
+            )
+            offset += seg_total
+
+            ly = 234 + idx * 25
+            legend_svg.append(
+                f'    <circle cx="576" cy="{ly}" r="4.5" fill="{color}"/>\n'
+                f'    <text x="590" y="{ly + 4}" fill="#e6edf3">{html.escape(name)}</text>\n'
+                f'    <text x="796" y="{ly + 4}" text-anchor="end" fill="#8b949e">{count} · {pct}%</text>'
+            )
+    else:
+        legend_svg.append('    <text x="576" y="276" fill="#6e7681">No public repos yet</text>')
+
+    return f'''  <rect x="416" y="180" width="404" height="160" rx="10" fill="#181d27"/>
+  <text x="436" y="205" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Top Languages</text>
+  <text x="798" y="205" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">by repo</text>
+
+  <g transform="rotate(-90 492 272)" fill="none" stroke-width="13">
+{chr(10).join(arcs_svg)}
   </g>
-  <text x="791" y="414" text-anchor="end" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">{rhythm_caption}</text>
+  <text x="492" y="271" text-anchor="middle" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">{total_repos:,}</text>
+  <text x="492" y="285" text-anchor="middle" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">repos</text>
+
+  <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">
+{chr(10).join(legend_svg)}
+  </g>'''
+
+
+# Render the complete borderless, flat 3-panel Option A1 SVG document.
+def render_stats_svg(stats: ProfileStats) -> str:
+    label = html.escape(f"GitHub Statistics · {stats.username}")
+    return f'''<svg viewBox="0 0 820 340" width="820" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{label}">
+{_render_activity_panel(stats)}
+
+{_render_overview_panel(stats)}
+
+{_render_languages_panel(stats)}
 </svg>
 '''
 
 
-# Parse CLI flags and write the rendered Opera Epiclese SVG to disk.
+# Parse CLI flags and write the rendered 3-panel stats SVG to disk.
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate 5-Act Opera Epiclese GitHub stats SVG")
+    parser = argparse.ArgumentParser(description="Generate flat 3-panel GitHub stats SVG")
     parser.add_argument("--username", default="Furina-star")
-    parser.add_argument("--output", default="assets/opera-stats.svg")
+    parser.add_argument("--output", default="assets/github-stats.svg")
     parser.add_argument("--fixture", default=None, help="Optional path to saved GraphQL JSON payload")
     args = parser.parse_args(argv)
 
@@ -663,7 +456,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = fetch_github_stats(args.username, token)
 
     stats = parse_graphql_payload(payload, args.username)
-    svg = render_opera_svg(stats)
+    svg = render_stats_svg(stats)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
