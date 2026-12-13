@@ -1,27 +1,23 @@
 # Troubleshooting & Operations (`Furina-Star`)
 
-Profile README repository for `Furina-star`, pairing a self-hosted 5-Act all-time stats card with the daily Fontaine verdict block.
+Profile README repository for `Furina-star`, pairing a self-hosted, borderless 3-panel GitHub statistics SVG with the daily Fontaine verdict block.
 
 ## Structure
 
-- [README.md](./README.md) — Profile overview, featured projects, Opera Epiclese stats image, and Fontaine verdict block
-- [scripts/generate_stats.py](./scripts/generate_stats.py) — Stdlib-only Python generator querying all active `contributionYears` via GitHub GraphQL and rendering the 5-Act SVG
-- [tests/test_generate_stats.py](./tests/test_generate_stats.py) — Unit tests for multi-year summation, Act thresholds, language grouping, streaks, and progressive SVG scaling
-- [assets/opera-stats.svg](./assets/opera-stats.svg) — Rendered Opera Epiclese stats card embedded in `README.md`
-- [.github/workflows/update-stats.yml](./.github/workflows/update-stats.yml) — Daily job regenerating `assets/opera-stats.svg`
-- [.github/workflows/fontaine-verdict.yml](./.github/workflows/fontaine-verdict.yml) — Daily job rotating the verdict inside `README.md`
+- [README.md](./README.md) — Profile header, About Me, Languages & Tools, Featured Projects, 3-panel GitHub stats image, and Fontaine Classified verdict block
+- [scripts/generate_stats.py](./scripts/generate_stats.py) — Stdlib-only Python generator querying all active `contributionYears` via GitHub GraphQL and rendering the flat 3-panel SVG
+- [tests/test_generate_stats.py](./tests/test_generate_stats.py) — Unit tests for multi-year summation, 12-month aggregation/padding, Y-axis scaling, borderless/no-gradient SVG invariants, and edge cases
+- [assets/github-stats.svg](./assets/github-stats.svg) — Rendered flat 3-panel GitHub stats card (`820×340`) embedded in `README.md`
+- [.github/workflows/update-stats.yml](./.github/workflows/update-stats.yml) — Daily job regenerating `assets/github-stats.svg`
+- [.github/workflows/fontaine-verdict.yml](./.github/workflows/fontaine-verdict.yml) — Daily job rotating the verdict blockquote inside `README.md`
 
-## 5-Act All-Time Progression
+## 3-Panel Stats Card
 
-`scripts/generate_stats.py` sums `contributionCalendar.totalContributions` and `totalCommitContributions` across every year in `contributionsCollection.contributionYears` so totals persist across calendar years. The courtyard widens (`660px` span) and unlocks new landmarks as all-time contributions grow:
+`scripts/generate_stats.py` sums `contributionCalendar.totalContributions` and `totalCommitContributions` across every year in `contributionsCollection.contributionYears` so totals persist across calendar years, and renders three borderless, flat matte panels (`#181d27` / `#121720`, zero gradients, zero border strokes):
 
-- **Act I — Prologue** (`< 250`): Flat isometric stone slab, 1-tier fountain basin, short marble pillars, sparse stemmed bluebells
-- **Act II — Overture** (`250–999`): Curved stone promenade, stepped inner fountain terrace, 2-tier fountain
-- **Act III — Interlude** (`1,000–2,499`): Back stone balustrade, flanking corner obelisks, Opera dome skyline silhouette
-- **Act IV — Crescendo** (`2,500–5,999`): Grand Opera Proscenium Arch, inlaid left/right reflecting wing pools, score lecterns, 3-tier fountain
-- **Act V — Grand Finale** (`6,000+`): Grand Opera Epiclese dome & twin spires, golden Hydro crest, gilded pillar finials, cascade ripples, golden-tipped accent blooms
-
-Continuous scaling caps at `16` language-tinted pillars (`public_repos`), `160` stemmed bluebells (`all_time_contributions`), `10` musical notes (`pull_requests`), and `15` golden starlight crests (`stars`).
+- **Top Panel — Activity:** 12-month contribution area trend (`contributionCalendar.weeks` aggregated into the latest 12 months), all-time contributions/commits, peak day, and active days
+- **Bottom-Left Panel — Overview & Streaks:** Public repos, pull requests, stars, best streak, and current streak
+- **Bottom-Right Panel — Top Languages:** Primary-language breakdown across non-fork public repositories (`Python`, `Rust`, `Web`, `Other`) rendered as a flat donut chart and percentage legend
 
 ## Local Regeneration & Tests
 
@@ -31,17 +27,17 @@ Run the unit tests:
 python3 -m unittest discover -s tests -v
 ```
 
-Regenerate `assets/opera-stats.svg` locally using an environment token (`GITHUB_TOKEN` or `GH_TOKEN`) or a saved GraphQL JSON fixture:
+Regenerate `assets/github-stats.svg` locally using an environment token (`GITHUB_TOKEN` or `GH_TOKEN`) or a saved GraphQL JSON fixture:
 
 ```bash
-python3 scripts/generate_stats.py --username Furina-star --output assets/opera-stats.svg
-python3 scripts/generate_stats.py --username Furina-star --fixture /path/to/payload.json --output assets/opera-stats.svg
+python3 scripts/generate_stats.py --username Furina-star --output assets/github-stats.svg
+python3 scripts/generate_stats.py --username Furina-star --fixture /path/to/payload.json --output assets/github-stats.svg
 ```
 
 Validate the output XML:
 
 ```bash
-python3 -c 'import xml.etree.ElementTree as ET; ET.parse("assets/opera-stats.svg")'
+python3 -c 'import xml.etree.ElementTree as ET; ET.parse("assets/github-stats.svg")'
 ```
 
 ## GitHub Actions Workflows

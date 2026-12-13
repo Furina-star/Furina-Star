@@ -24,37 +24,37 @@ jobs:
 
           cases = [
               (
-                  "Case #404: Unauthorized Curiosity",
+                  "Case #404 — Unauthorized Curiosity",
                   "You read the README a little too closely.",
                   'git commit -m "worth it"'
               ),
               (
-                  "Case #200: Suspicious Confidence",
+                  "Case #200 — Suspicious Confidence",
                   "Your code worked once, so you declared it flawless.",
                   "Write another test."
               ),
               (
-                  "Case #418: Borrow Checker Dispute",
+                  "Case #418 — Borrow Checker Dispute",
                   "You attempted to borrow confidence without permission.",
                   "Consult the compiler."
               ),
               (
-                  "Case #500: Runtime Incident",
+                  "Case #500 — Runtime Incident",
                   "You blamed Python for a typo of your own making.",
                   "Read the traceback."
               ),
               (
-                  "Case #301: Unstaged Evidence",
+                  "Case #301 — Unstaged Evidence",
                   "Your changes were never added to the record.",
                   "git add README.md"
               ),
               (
-                  "Case #204: Infinite Recursion",
+                  "Case #204 — Infinite Recursion",
                   "You summoned yourself without a base case.",
                   "Return immediately."
               ),
               (
-                  "Case #403: Forbidden Shortcut",
+                  "Case #403 — Forbidden Shortcut",
                   "You copied a solution without understanding it.",
                   "Explain the time complexity."
               ),
@@ -80,9 +80,12 @@ jobs:
           _, _, after = rest.partition(end)
 
           verdict = (
-              f"<p><strong>⚖️ {title}</strong></p>\n"
-              f"<p>{charge}</p>\n"
-              f"<p><strong>Sentence:</strong> <code>{sentence}</code></p>"
+              "<blockquote>\n"
+              "<p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>\n"
+              f"<p><strong>{title}</strong></p>\n"
+              f'<p><em>"{charge}"</em></p>\n'
+              f"<p><strong>Sentence:</strong> <code>{sentence}</code></p>\n"
+              "</blockquote>"
           )
 
           path.write_text(
@@ -102,5 +105,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add README.md
-          git commit -m "docs: rotate Fontaine verdict"
+          git commit -m "docs: Rotate Fontaine verdict"
           git push
