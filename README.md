@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/Rust-C4855C?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
 <img src="https://img.shields.io/badge/Systems_%26_AI-147D92?style=flat-square" alt="Systems and AI" />
-<a href="https://furina-star.github.io/"><img src="https://img.shields.io/badge/Portfolio-181D27?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio" /></a>
+<a href="https://furina-star.github.io/"><img src="https://img.shields.io/badge/Portfolio-181D27?style=flat-square" alt="Portfolio" /></a>
 
 </div>
 
