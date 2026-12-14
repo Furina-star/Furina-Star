@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #404 — Unauthorized Curiosity</strong></p>
-<p><em>"You read the README a little too closely."</em></p>
-<p><strong>Sentence:</strong> <code>git commit -m "worth it"</code></p>
+<p><strong>Case #200 — Suspicious Confidence</strong></p>
+<p><em>"Your code worked once, so you declared it flawless."</em></p>
+<p><strong>Sentence:</strong> <code>Write another test.</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
