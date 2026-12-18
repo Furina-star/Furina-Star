@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #301 — Unstaged Evidence</strong></p>
-<p><em>"Your changes were never added to the record."</em></p>
-<p><strong>Sentence:</strong> <code>git add README.md</code></p>
+<p><strong>Case #204 — Infinite Recursion</strong></p>
+<p><em>"You summoned yourself without a base case."</em></p>
+<p><strong>Sentence:</strong> <code>Return immediately.</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
