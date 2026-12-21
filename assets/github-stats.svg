@@ -1,8 +1,8 @@
 <svg viewBox="0 0 820 340" width="820" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Statistics · Furina-star">
   <rect x="0" y="0" width="820" height="168" rx="10" fill="#181d27"/>
   <text x="22" y="28" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600">Activity</text>
-  <text x="78" y="28" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5">· 1,498 all-time</text>
-  <text x="798" y="28" text-anchor="end" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">968 commits · Peak 138/d · 105 active days</text>
+  <text x="78" y="28" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5">· 1,432 all-time</text>
+  <text x="798" y="28" text-anchor="end" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5">877 commits · Peak 138/d · 105 active days</text>
 
   <line x1="50" y1="54" x2="796" y2="54" stroke="#222a3a" stroke-dasharray="3 4"/>
   <line x1="50" y1="96" x2="796" y2="96" stroke="#222a3a" stroke-dasharray="3 4"/>
@@ -13,11 +13,11 @@
     <text x="42" y="141">0</text>
   </g>
 
-  <path d="M 52.0 136.9 C 78.0 136.9, 93.6 134.0, 119.6 134.0 C 145.6 134.0, 161.3 134.0, 187.3 134.0 C 213.3 134.0, 228.9 116.7, 254.9 116.7 C 280.9 116.7, 296.5 138.0, 322.5 138.0 C 348.5 138.0, 364.2 138.0, 390.2 138.0 C 416.2 138.0, 431.8 138.0, 457.8 138.0 C 483.8 138.0, 499.5 138.0, 525.5 138.0 C 551.5 138.0, 567.1 129.8, 593.1 129.8 C 619.1 129.8, 634.7 73.6, 660.7 73.6 C 686.7 73.6, 702.4 54.3, 728.4 54.3 C 754.4 54.3, 770.0 73.4, 796.0 73.4 L 796.0 138 L 52.0 138 Z" fill="#4f7da8" fill-opacity="0.14"/>
-  <path d="M 52.0 136.9 C 78.0 136.9, 93.6 134.0, 119.6 134.0 C 145.6 134.0, 161.3 134.0, 187.3 134.0 C 213.3 134.0, 228.9 116.7, 254.9 116.7 C 280.9 116.7, 296.5 138.0, 322.5 138.0 C 348.5 138.0, 364.2 138.0, 390.2 138.0 C 416.2 138.0, 431.8 138.0, 457.8 138.0 C 483.8 138.0, 499.5 138.0, 525.5 138.0 C 551.5 138.0, 567.1 129.8, 593.1 129.8 C 619.1 129.8, 634.7 73.6, 660.7 73.6 C 686.7 73.6, 702.4 54.3, 728.4 54.3 C 754.4 54.3, 770.0 73.4, 796.0 73.4" fill="none" stroke="#5da3b8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 52.0 136.9 C 78.0 136.9, 93.6 134.0, 119.6 134.0 C 145.6 134.0, 161.3 134.0, 187.3 134.0 C 213.3 134.0, 228.9 117.5, 254.9 117.5 C 280.9 117.5, 296.5 138.0, 322.5 138.0 C 348.5 138.0, 364.2 138.0, 390.2 138.0 C 416.2 138.0, 431.8 138.0, 457.8 138.0 C 483.8 138.0, 499.5 138.0, 525.5 138.0 C 551.5 138.0, 567.1 130.5, 593.1 130.5 C 619.1 130.5, 634.7 77.6, 660.7 77.6 C 686.7 77.6, 702.4 54.3, 728.4 54.3 C 754.4 54.3, 770.0 69.8, 796.0 69.8 L 796.0 138 L 52.0 138 Z" fill="#4f7da8" fill-opacity="0.14"/>
+  <path d="M 52.0 136.9 C 78.0 136.9, 93.6 134.0, 119.6 134.0 C 145.6 134.0, 161.3 134.0, 187.3 134.0 C 213.3 134.0, 228.9 117.5, 254.9 117.5 C 280.9 117.5, 296.5 138.0, 322.5 138.0 C 348.5 138.0, 364.2 138.0, 390.2 138.0 C 416.2 138.0, 431.8 138.0, 457.8 138.0 C 483.8 138.0, 499.5 138.0, 525.5 138.0 C 551.5 138.0, 567.1 130.5, 593.1 130.5 C 619.1 130.5, 634.7 77.6, 660.7 77.6 C 686.7 77.6, 702.4 54.3, 728.4 54.3 C 754.4 54.3, 770.0 69.8, 796.0 69.8" fill="none" stroke="#5da3b8" stroke-width="2" stroke-linecap="round"/>
 
   <g>
-    <circle cx="52.0" cy="136.9" r="2.5" fill="#5da3b8"/> <circle cx="119.6" cy="134.0" r="2.5" fill="#5da3b8"/> <circle cx="187.3" cy="134.0" r="2.5" fill="#5da3b8"/> <circle cx="254.9" cy="116.7" r="2.5" fill="#5da3b8"/> <circle cx="322.5" cy="138.0" r="2" fill="#3a4559"/> <circle cx="390.2" cy="138.0" r="2" fill="#3a4559"/> <circle cx="457.8" cy="138.0" r="2" fill="#3a4559"/> <circle cx="525.5" cy="138.0" r="2" fill="#3a4559"/> <circle cx="593.1" cy="129.8" r="2.5" fill="#5da3b8"/> <circle cx="660.7" cy="73.6" r="2.5" fill="#5da3b8"/> <circle cx="728.4" cy="54.3" r="3.5" fill="#e5c886"/> <text x="728.4" y="45.3" text-anchor="middle" fill="#e5c886" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">478</text> <circle cx="796.0" cy="73.4" r="2.5" fill="#5da3b8"/>
+    <circle cx="52.0" cy="136.9" r="2.5" fill="#5da3b8"/> <circle cx="119.6" cy="134.0" r="2.5" fill="#5da3b8"/> <circle cx="187.3" cy="134.0" r="2.5" fill="#5da3b8"/> <circle cx="254.9" cy="117.5" r="2.5" fill="#5da3b8"/> <circle cx="322.5" cy="138.0" r="2" fill="#3a4559"/> <circle cx="390.2" cy="138.0" r="2" fill="#3a4559"/> <circle cx="457.8" cy="138.0" r="2" fill="#3a4559"/> <circle cx="525.5" cy="138.0" r="2" fill="#3a4559"/> <circle cx="593.1" cy="130.5" r="2.5" fill="#5da3b8"/> <circle cx="660.7" cy="77.6" r="2.5" fill="#5da3b8"/> <circle cx="728.4" cy="54.3" r="3.5" fill="#e5c886"/> <text x="728.4" y="45.3" text-anchor="middle" fill="#e5c886" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="600">478</text> <circle cx="796.0" cy="69.8" r="2.5" fill="#5da3b8"/>
   </g>
   <g fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">
     <text x="52.0" y="155">Jan</text> <text x="119.6" y="155">Feb</text> <text x="187.3" y="155">Mar</text> <text x="254.9" y="155">Apr</text> <text x="322.5" y="155">May</text> <text x="390.2" y="155">Jun</text> <text x="457.8" y="155">Jul</text> <text x="525.5" y="155">Aug</text> <text x="593.1" y="155">Sep</text> <text x="660.7" y="155">Oct</text> <text x="728.4" y="155" fill="#e6edf3">Nov</text> <text x="796.0" y="155">Dec</text>
@@ -27,19 +27,19 @@
   <text x="20" y="205" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Overview &amp; Streaks</text>
   <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
     <rect x="18" y="216" width="180" height="44" rx="8" fill="#121720"/>
-    <text x="32" y="243" fill="#e6edf3" font-size="18" font-weight="700">24</text>
+    <text x="32" y="243" fill="#e6edf3" font-size="18" font-weight="700">16</text>
     <text x="68" y="242" fill="#8b949e" font-size="11.5">Public Repos</text>
     <rect x="206" y="216" width="180" height="44" rx="8" fill="#121720"/>
-    <text x="220" y="243" fill="#e6edf3" font-size="18" font-weight="700">30</text>
+    <text x="220" y="243" fill="#e6edf3" font-size="18" font-weight="700">23</text>
     <text x="256" y="242" fill="#8b949e" font-size="11.5">Pull Requests</text>
     <rect x="18" y="268" width="180" height="44" rx="8" fill="#121720"/>
-    <text x="32" y="295" fill="#e6edf3" font-size="18" font-weight="700">11</text>
+    <text x="32" y="295" fill="#e6edf3" font-size="18" font-weight="700">10</text>
     <text x="68" y="294" fill="#8b949e" font-size="11.5">Stars</text>
     <rect x="206" y="268" width="180" height="44" rx="8" fill="#121720"/>
     <text x="220" y="295" fill="#e5c886" font-size="18" font-weight="700">26d</text>
     <text x="263" y="294" fill="#8b949e" font-size="11.5">Best Streak</text>
   </g>
-  <text x="20" y="328" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Current streak: 7d · All-time commits: 968</text>
+  <text x="20" y="328" fill="#6e7681" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Current streak: 8d · All-time commits: 877</text>
 
   <rect x="416" y="180" width="404" height="160" rx="10" fill="#181d27"/>
   <text x="436" y="205" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Top Languages</text>
@@ -47,26 +47,26 @@
 
   <g transform="rotate(-90 492 272)" fill="none" stroke-width="13">
     <circle cx="492" cy="272" r="38" stroke="#121720"/>
-    <circle cx="492" cy="272" r="38" stroke="#4f7da8" stroke-dasharray="101.81 238.76" stroke-dashoffset="-0.00"/>
-    <circle cx="492" cy="272" r="38" stroke="#c4855c" stroke-dasharray="60.29 238.76" stroke-dashoffset="-103.81"/>
-    <circle cx="492" cy="272" r="38" stroke="#5da3b8" stroke-dasharray="39.52 238.76" stroke-dashoffset="-166.09"/>
-    <circle cx="492" cy="272" r="38" stroke="#5a6578" stroke-dasharray="29.14 238.76" stroke-dashoffset="-207.62"/>
+    <circle cx="492" cy="272" r="38" stroke="#4f7da8" stroke-dasharray="102.46 238.76" stroke-dashoffset="-0.00"/>
+    <circle cx="492" cy="272" r="38" stroke="#c4855c" stroke-dasharray="72.61 238.76" stroke-dashoffset="-104.46"/>
+    <circle cx="492" cy="272" r="38" stroke="#5da3b8" stroke-dasharray="42.77 238.76" stroke-dashoffset="-179.07"/>
+    <circle cx="492" cy="272" r="38" stroke="#5a6578" stroke-dasharray="12.92 238.76" stroke-dashoffset="-223.84"/>
   </g>
-  <text x="492" y="271" text-anchor="middle" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">23</text>
+  <text x="492" y="271" text-anchor="middle" fill="#e6edf3" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">16</text>
   <text x="492" y="285" text-anchor="middle" fill="#8b949e" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">repos</text>
 
   <g font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">
     <circle cx="576" cy="234" r="4.5" fill="#4f7da8"/>
     <text x="590" y="238" fill="#e6edf3">Python</text>
-    <text x="796" y="238" text-anchor="end" fill="#8b949e">10 · 44%</text>
+    <text x="796" y="238" text-anchor="end" fill="#8b949e">7 · 44%</text>
     <circle cx="576" cy="259" r="4.5" fill="#c4855c"/>
     <text x="590" y="263" fill="#e6edf3">Rust</text>
-    <text x="796" y="263" text-anchor="end" fill="#8b949e">6 · 26%</text>
+    <text x="796" y="263" text-anchor="end" fill="#8b949e">5 · 31%</text>
     <circle cx="576" cy="284" r="4.5" fill="#5da3b8"/>
     <text x="590" y="288" fill="#e6edf3">Web</text>
-    <text x="796" y="288" text-anchor="end" fill="#8b949e">4 · 17%</text>
+    <text x="796" y="288" text-anchor="end" fill="#8b949e">3 · 19%</text>
     <circle cx="576" cy="309" r="4.5" fill="#5a6578"/>
     <text x="590" y="313" fill="#e6edf3">Other</text>
-    <text x="796" y="313" text-anchor="end" fill="#8b949e">3 · 13%</text>
+    <text x="796" y="313" text-anchor="end" fill="#8b949e">1 · 6%</text>
   </g>
 </svg>
