@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #200 — Suspicious Confidence</strong></p>
-<p><em>"Your code worked once, so you declared it flawless."</em></p>
-<p><strong>Sentence:</strong> <code>Write another test.</code></p>
+<p><strong>Case #418 — Borrow Checker Dispute</strong></p>
+<p><em>"You attempted to borrow confidence without permission."</em></p>
+<p><strong>Sentence:</strong> <code>Consult the compiler.</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
