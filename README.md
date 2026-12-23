@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #418 — Borrow Checker Dispute</strong></p>
-<p><em>"You attempted to borrow confidence without permission."</em></p>
-<p><strong>Sentence:</strong> <code>Consult the compiler.</code></p>
+<p><strong>Case #500 — Runtime Incident</strong></p>
+<p><em>"You blamed Python for a typo of your own making."</em></p>
+<p><strong>Sentence:</strong> <code>Read the traceback.</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
