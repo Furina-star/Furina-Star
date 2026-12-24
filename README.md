@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #500 — Runtime Incident</strong></p>
-<p><em>"You blamed Python for a typo of your own making."</em></p>
-<p><strong>Sentence:</strong> <code>Read the traceback.</code></p>
+<p><strong>Case #301 — Unstaged Evidence</strong></p>
+<p><em>"Your changes were never added to the record."</em></p>
+<p><strong>Sentence:</strong> <code>git add README.md</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
