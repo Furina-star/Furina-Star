@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #403 — Forbidden Shortcut</strong></p>
-<p><em>"You copied a solution without understanding it."</em></p>
-<p><strong>Sentence:</strong> <code>Explain the time complexity.</code></p>
+<p><strong>Case #404 — Unauthorized Curiosity</strong></p>
+<p><em>"You read the README a little too closely."</em></p>
+<p><strong>Sentence:</strong> <code>git commit -m "worth it"</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
