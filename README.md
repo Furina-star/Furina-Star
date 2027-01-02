@@ -59,9 +59,9 @@
 <!-- FONTAINE_VERDICT_START -->
 <blockquote>
 <p><sub>COURT OF FONTAINE · DAILY VERDICT</sub></p>
-<p><strong>Case #204 — Infinite Recursion</strong></p>
-<p><em>"You summoned yourself without a base case."</em></p>
-<p><strong>Sentence:</strong> <code>Return immediately.</code></p>
+<p><strong>Case #403 — Forbidden Shortcut</strong></p>
+<p><em>"You copied a solution without understanding it."</em></p>
+<p><strong>Sentence:</strong> <code>Explain the time complexity.</code></p>
 </blockquote>
 <!-- FONTAINE_VERDICT_END -->
 
